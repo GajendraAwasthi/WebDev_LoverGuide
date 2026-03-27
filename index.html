@@ -1,0 +1,3400 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Web Dev: Ek Pyari Love Story 💖</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Crimson+Pro:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Space+Mono:wght@400;700&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --rose: #e8375a;
+      --rose-light: #f06080;
+      --rose-pale: #fce8ed;
+      --ink: #1a0a0e;
+      --ink-soft: #3d1a22;
+      --gold: #c9974a;
+      --gold-light: #f0c070;
+      --cream: #fdf6f0;
+      --parchment: #f5ede0;
+      --sage: #7a9e7e;
+      --dusk: #8b5e72;
+      --midnight: #0d0508;
+      --smoke: rgba(26, 10, 14, 0.06);
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--cream);
+      color: var(--ink);
+      font-family: 'Crimson Pro', Georgia, serif;
+      font-size: 18px;
+      line-height: 1.8;
+      overflow-x: hidden;
+    }
+
+    /* ── SCROLLBAR ── */
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: var(--parchment);
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: var(--rose);
+      border-radius: 3px;
+    }
+
+    /* ── PROGRESS BAR ── */
+    #reading-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--rose), var(--gold));
+      width: 0%;
+      z-index: 9999;
+      transition: width 0.1s linear;
+    }
+
+    /* ── FLOATING HEARTS ── */
+    .hearts-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .heart-float {
+      position: absolute;
+      bottom: -50px;
+      font-size: 16px;
+      animation: floatUp linear infinite;
+      opacity: 0;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0;
+      }
+
+      10% {
+        opacity: 0.4;
+      }
+
+      90% {
+        opacity: 0.15;
+      }
+
+      100% {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+      }
+    }
+
+    /* ── HERO ── */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      background: radial-gradient(ellipse 120% 80% at 50% 60%, #3d0c1e 0%, #1a0408 60%, #080208 100%);
+      overflow: hidden;
+      padding: 2rem;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Ccircle cx='30' cy='30' r='1' fill='%23ffffff' opacity='0.15'/%3E%3C/svg%3E");
+      animation: twinkle 4s ease-in-out infinite alternate;
+    }
+
+    @keyframes twinkle {
+      from {
+        opacity: 0.5;
+      }
+
+      to {
+        opacity: 1;
+      }
+    }
+
+    .hero-chapter-label {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.7rem;
+      letter-spacing: 0.3em;
+      color: var(--gold-light);
+      text-transform: uppercase;
+      margin-bottom: 1.5rem;
+      animation: fadeSlideUp 1s ease 0.2s both;
+    }
+
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(3rem, 8vw, 7rem);
+      font-weight: 900;
+      font-style: italic;
+      color: #fff;
+      line-height: 1.0;
+      text-shadow: 0 0 80px rgba(232, 55, 90, 0.6);
+      animation: fadeSlideUp 1s ease 0.4s both;
+      margin-bottom: 1rem;
+    }
+
+    .hero h1 span {
+      color: var(--rose-light);
+    }
+
+    .hero-subtitle {
+      font-family: 'Crimson Pro', serif;
+      font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+      color: rgba(255, 255, 255, 0.7);
+      font-style: italic;
+      max-width: 600px;
+      animation: fadeSlideUp 1s ease 0.6s both;
+      margin-bottom: 3rem;
+    }
+
+    .hero-scroll-hint {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      color: var(--gold-light);
+      text-transform: uppercase;
+      animation: fadeSlideUp 1s ease 0.8s both, bounce 2s ease 2s infinite;
+    }
+
+    @keyframes bounce {
+
+      0%,
+      100% {
+        transform: translateY(0);
+      }
+
+      50% {
+        transform: translateY(8px);
+      }
+    }
+
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .hero-decoration {
+      position: absolute;
+      font-size: 120px;
+      opacity: 0.06;
+      font-family: 'Playfair Display', serif;
+      color: #fff;
+      pointer-events: none;
+      user-select: none;
+    }
+
+    .hero-deco-1 {
+      top: 5%;
+      left: 3%;
+      transform: rotate(-20deg);
+      font-size: 200px;
+    }
+
+    .hero-deco-2 {
+      bottom: 5%;
+      right: 3%;
+      transform: rotate(15deg);
+      font-size: 180px;
+    }
+
+    /* ── NAV ── */
+    .sticky-nav {
+      position: sticky;
+      top: 0;
+      z-index: 500;
+      background: rgba(253, 246, 240, 0.95);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(232, 55, 90, 0.12);
+      padding: 0 2rem;
+    }
+
+    .nav-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 58px;
+    }
+
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      font-style: italic;
+      color: var(--rose);
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 0;
+      list-style: none;
+      overflow-x: auto;
+    }
+
+    .nav-links li a {
+      display: block;
+      padding: 0 0.8rem;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.6rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+      text-decoration: none;
+      line-height: 58px;
+      transition: color 0.2s;
+      white-space: nowrap;
+    }
+
+    .nav-links li a:hover {
+      color: var(--rose);
+    }
+
+    /* ── CHAPTER SECTIONS ── */
+    .chapter {
+      position: relative;
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 6rem 2rem;
+    }
+
+    .chapter-number {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(5rem, 12vw, 10rem);
+      font-weight: 900;
+      line-height: 1;
+      color: transparent;
+      -webkit-text-stroke: 1.5px rgba(232, 55, 90, 0.12);
+      position: absolute;
+      top: 3rem;
+      left: 0;
+      pointer-events: none;
+      user-select: none;
+      z-index: 0;
+    }
+
+    .chapter-header {
+      position: relative;
+      z-index: 1;
+      margin-bottom: 3rem;
+    }
+
+    .chapter-label {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.65rem;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: var(--rose);
+      display: block;
+      margin-bottom: 0.75rem;
+    }
+
+    .chapter-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      font-weight: 700;
+      line-height: 1.2;
+      color: var(--ink);
+    }
+
+    .chapter-title em {
+      color: var(--rose);
+      font-style: italic;
+    }
+
+    .chapter-subtitle {
+      font-size: 1.1rem;
+      color: var(--dusk);
+      font-style: italic;
+      margin-top: 0.5rem;
+    }
+
+    /* ── DIVIDER ── */
+    .ornament-divider {
+      text-align: center;
+      margin: 3rem 0;
+      color: var(--rose);
+      font-size: 1.2rem;
+      letter-spacing: 0.5em;
+      opacity: 0.5;
+    }
+
+    /* ── STORY CARD ── */
+    .story-card {
+      background: #fff;
+      border-radius: 2px;
+      border-left: 3px solid var(--rose);
+      padding: 2rem 2.5rem;
+      margin: 2rem 0;
+      box-shadow: 0 4px 30px var(--smoke), 0 1px 6px rgba(232, 55, 90, 0.06);
+      position: relative;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .story-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 50px rgba(232, 55, 90, 0.12);
+    }
+
+    .story-card::before {
+      content: attr(data-icon);
+      position: absolute;
+      top: 1.5rem;
+      right: 1.5rem;
+      font-size: 2rem;
+      opacity: 0.3;
+    }
+
+    .story-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem;
+      color: var(--ink);
+      margin-bottom: 0.75rem;
+    }
+
+    .story-card p {
+      color: var(--ink-soft);
+    }
+
+    .story-card .year-badge {
+      display: inline-block;
+      background: var(--rose-pale);
+      color: var(--rose);
+      font-family: 'Space Mono', monospace;
+      font-size: 0.65rem;
+      letter-spacing: 0.1em;
+      padding: 0.25rem 0.75rem;
+      border-radius: 20px;
+      margin-bottom: 0.75rem;
+    }
+
+    /* ── CODE BLOCK ── */
+    .code-romance {
+      background: #0d0508;
+      border-radius: 4px;
+      padding: 1.5rem 2rem;
+      margin: 2rem 0;
+      position: relative;
+      overflow: hidden;
+      border: 1px solid rgba(232, 55, 90, 0.2);
+    }
+
+    .code-romance::before {
+      content: attr(data-filename);
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      background: rgba(232, 55, 90, 0.15);
+      padding: 0.4rem 1rem;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.65rem;
+      letter-spacing: 0.1em;
+      color: var(--gold-light);
+      border-bottom: 1px solid rgba(232, 55, 90, 0.1);
+    }
+
+    .code-romance pre {
+      margin-top: 1.5rem;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.78rem;
+      line-height: 1.7;
+      color: #f0d8e0;
+      white-space: pre-wrap;
+      overflow-x: auto;
+    }
+
+    .code-romance .kw {
+      color: #f06080;
+    }
+
+    .code-romance .str {
+      color: #a8e6a0;
+    }
+
+    .code-romance .cmt {
+      color: #6a4a52;
+      font-style: italic;
+    }
+
+    .code-romance .tag {
+      color: #f0c070;
+    }
+
+    .code-romance .attr {
+      color: #a0d0f0;
+    }
+
+    .code-romance .val {
+      color: #a8e6a0;
+    }
+
+    .code-romance .fn {
+      color: #d0a8f0;
+    }
+
+    .code-romance .num {
+      color: #f0a070;
+    }
+
+    .code-romance .var {
+      color: #f0d8e0;
+    }
+
+    /* ── LOVE TABLE ── */
+    .love-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 2rem 0;
+      font-size: 0.95rem;
+    }
+
+    .love-table thead {
+      background: var(--rose);
+      color: #fff;
+    }
+
+    .love-table th {
+      padding: 0.9rem 1.2rem;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.65rem;
+      letter-spacing: 0.1em;
+      text-align: left;
+      text-transform: uppercase;
+    }
+
+    .love-table td {
+      padding: 0.85rem 1.2rem;
+      border-bottom: 1px solid rgba(232, 55, 90, 0.1);
+      color: var(--ink-soft);
+    }
+
+    .love-table tr:nth-child(even) td {
+      background: var(--rose-pale);
+    }
+
+    .love-table tr:hover td {
+      background: rgba(232, 55, 90, 0.08);
+    }
+
+    /* ── DUAL CARDS ── */
+    .dual-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+      margin: 2rem 0;
+    }
+
+    @media(max-width:640px) {
+      .dual-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .dual-card {
+      background: #fff;
+      border-top: 3px solid var(--gold);
+      padding: 1.8rem;
+      border-radius: 2px;
+      box-shadow: 0 4px 20px var(--smoke);
+    }
+
+    .dual-card.accent {
+      border-top-color: var(--rose);
+    }
+
+    .dual-card .card-icon {
+      font-size: 2.5rem;
+      margin-bottom: 0.75rem;
+      display: block;
+    }
+
+    .dual-card h4 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem;
+      margin-bottom: 0.5rem;
+      color: var(--ink);
+    }
+
+    .dual-card p {
+      font-size: 0.95rem;
+      color: var(--ink-soft);
+      line-height: 1.6;
+    }
+
+    /* ── TRIPLE GRID ── */
+    .triple-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 1.2rem;
+      margin: 2rem 0;
+    }
+
+    @media(max-width:768px) {
+      .triple-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .triple-card {
+      background: #fff;
+      border-radius: 4px;
+      padding: 1.4rem;
+      box-shadow: 0 3px 15px var(--smoke);
+      border-top: 3px solid var(--rose);
+      transition: transform 0.2s;
+    }
+
+    .triple-card:hover {
+      transform: translateY(-4px);
+    }
+
+    .triple-card .tc-icon {
+      font-size: 2rem;
+      margin-bottom: 0.5rem;
+      display: block;
+    }
+
+    .triple-card h4 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.05rem;
+      margin-bottom: 0.4rem;
+      color: var(--ink);
+    }
+
+    .triple-card p {
+      font-size: 0.88rem;
+      color: var(--ink-soft);
+      line-height: 1.5;
+    }
+
+    /* ── TIMELINE ── */
+    .timeline {
+      position: relative;
+      margin: 3rem 0;
+      padding-left: 3rem;
+    }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 1rem;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: linear-gradient(to bottom, var(--rose), var(--gold), var(--rose));
+    }
+
+    .timeline-item {
+      position: relative;
+      margin-bottom: 2.5rem;
+    }
+
+    .timeline-item::before {
+      content: '';
+      position: absolute;
+      left: -2.5rem;
+      top: 0.5rem;
+      width: 12px;
+      height: 12px;
+      background: var(--rose);
+      border-radius: 50%;
+      border: 2px solid #fff;
+      box-shadow: 0 0 0 3px rgba(232, 55, 90, 0.2);
+    }
+
+    .timeline-year {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.7rem;
+      color: var(--rose);
+      letter-spacing: 0.1em;
+      margin-bottom: 0.4rem;
+    }
+
+    .timeline-item h4 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      margin-bottom: 0.4rem;
+      color: var(--ink);
+    }
+
+    .timeline-item p {
+      font-size: 0.95rem;
+      color: var(--ink-soft);
+    }
+
+    /* ── QUOTE BLOCK ── */
+    .love-quote {
+      text-align: center;
+      padding: 3rem 2rem;
+      margin: 3rem 0;
+      background: linear-gradient(135deg, var(--rose-pale), #fff8f0);
+      border-radius: 4px;
+      position: relative;
+    }
+
+    .love-quote::before,
+    .love-quote::after {
+      content: '"';
+      font-family: 'Playfair Display', serif;
+      font-size: 8rem;
+      line-height: 0;
+      position: absolute;
+      color: var(--rose);
+      opacity: 0.1;
+      font-weight: 900;
+    }
+
+    .love-quote::before {
+      top: 3rem;
+      left: 1rem;
+    }
+
+    .love-quote::after {
+      content: '"';
+      bottom: 1rem;
+      right: 1rem;
+    }
+
+    .love-quote p {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+      font-style: italic;
+      color: var(--ink-soft);
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .love-quote cite {
+      display: block;
+      margin-top: 1rem;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      color: var(--rose);
+      text-transform: uppercase;
+    }
+
+    /* ── PILL TAGS ── */
+    .tag-cloud {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin: 1.5rem 0;
+    }
+
+    .pill {
+      background: var(--rose-pale);
+      color: var(--rose);
+      font-family: 'Space Mono', monospace;
+      font-size: 0.65rem;
+      letter-spacing: 0.1em;
+      padding: 0.3rem 0.9rem;
+      border-radius: 20px;
+      border: 1px solid rgba(232, 55, 90, 0.2);
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .pill:hover {
+      background: var(--rose);
+      color: #fff;
+      cursor: default;
+    }
+
+    .pill.gold {
+      background: #fdf3e3;
+      color: var(--gold);
+      border-color: rgba(201, 151, 74, 0.2);
+    }
+
+    .pill.gold:hover {
+      background: var(--gold);
+      color: #fff;
+    }
+
+    .pill.sage {
+      background: #eef5ef;
+      color: var(--sage);
+      border-color: rgba(122, 158, 126, 0.2);
+    }
+
+    /* ── STATUS CODES ── */
+    .status-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 1rem;
+      margin: 2rem 0;
+    }
+
+    .status-card {
+      padding: 1.2rem;
+      border-radius: 4px;
+      background: #fff;
+      border-left: 4px solid var(--rose);
+      box-shadow: 0 2px 15px var(--smoke);
+    }
+
+    .status-card.ok {
+      border-left-color: var(--sage);
+    }
+
+    .status-card.redirect {
+      border-left-color: var(--gold);
+    }
+
+    .status-card.error {
+      border-left-color: var(--rose);
+    }
+
+    .status-card.server {
+      border-left-color: var(--dusk);
+    }
+
+    .status-num {
+      font-family: 'Space Mono', monospace;
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .status-card.ok .status-num {
+      color: var(--sage);
+    }
+
+    .status-card.redirect .status-num {
+      color: var(--gold);
+    }
+
+    .status-card.error .status-num {
+      color: var(--rose);
+    }
+
+    .status-card.server .status-num {
+      color: var(--dusk);
+    }
+
+    .status-card p {
+      font-size: 0.85rem;
+      color: var(--ink-soft);
+      margin-top: 0.3rem;
+    }
+
+    .status-card .status-story {
+      font-size: 0.8rem;
+      color: var(--dusk);
+      font-style: italic;
+      margin-top: 0.4rem;
+    }
+
+    /* ── BOX MODEL VIZ ── */
+    .box-model-viz {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+      background: #fff;
+      margin: 2rem 0;
+      box-shadow: 0 4px 20px var(--smoke);
+      border-radius: 4px;
+    }
+
+    .bm-margin {
+      background: rgba(255, 198, 110, 0.35);
+      padding: 20px;
+      border: 2px dashed var(--gold);
+      border-radius: 3px;
+      text-align: center;
+    }
+
+    .bm-border {
+      background: rgba(232, 55, 90, 0.15);
+      padding: 20px;
+      border: 4px solid var(--rose);
+      border-radius: 2px;
+    }
+
+    .bm-padding {
+      background: rgba(138, 200, 138, 0.2);
+      padding: 20px;
+      border: 2px dashed var(--sage);
+    }
+
+    .bm-content {
+      background: var(--ink);
+      color: #fff;
+      padding: 14px 24px;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.75rem;
+    }
+
+    .bm-label {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.6rem;
+      color: var(--gold);
+      display: block;
+      margin-bottom: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+    }
+
+    .bm-margin .bm-label {
+      color: var(--gold);
+    }
+
+    .bm-padding .bm-label {
+      color: var(--sage);
+    }
+
+    /* ── DARK SECTION ── */
+    .dark-section {
+      background: var(--midnight);
+      color: rgba(255, 255, 255, 0.88);
+      padding: 6rem 2rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .dark-section::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 80% 60% at 30% 50%, rgba(232, 55, 90, 0.08) 0%, transparent 60%);
+    }
+
+    .dark-section .chapter {
+      max-width: 900px;
+    }
+
+    .dark-section .chapter-title {
+      color: #fff;
+    }
+
+    .dark-section .chapter-title em {
+      color: var(--rose-light);
+    }
+
+    .dark-section p {
+      color: rgba(255, 255, 255, 0.82);
+    }
+
+    .dark-section .story-card {
+      background: rgba(255, 255, 255, 0.05);
+      border-left-color: var(--rose);
+    }
+
+    .dark-section .story-card h3 {
+      color: #fff;
+    }
+
+    .dark-section .story-card p {
+      color: rgba(255, 255, 255, 0.78);
+    }
+
+    /* dark section headings visible */
+    .dark-section h3 {
+      color: #fff !important;
+    }
+
+    .dark-section .chapter-subtitle {
+      color: rgba(255, 255, 255, 0.6) !important;
+    }
+
+    .dark-section .timeline-year {
+      color: var(--gold-light) !important;
+    }
+
+    .dark-section .timeline-item h4 {
+      color: #fff !important;
+    }
+
+    .dark-section .timeline-item p {
+      color: rgba(255, 255, 255, 0.75) !important;
+    }
+
+    .dark-section .dual-card {
+      background: rgba(255, 255, 255, 0.07);
+    }
+
+    .dark-section .dual-card h4 {
+      color: #fff !important;
+    }
+
+    .dark-section .dual-card p {
+      color: rgba(255, 255, 255, 0.75) !important;
+    }
+
+    .dark-section .triple-card {
+      background: rgba(255, 255, 255, 0.07);
+    }
+
+    .dark-section .triple-card h4 {
+      color: #fff !important;
+    }
+
+    .dark-section .triple-card p {
+      color: rgba(255, 255, 255, 0.75) !important;
+    }
+
+    .dark-section .bm-margin .bm-label {
+      color: var(--gold-light);
+    }
+
+    /* ── INTERACTIVE DEMO ── */
+    .demo-box {
+      background: #fff;
+      border: 1px solid rgba(232, 55, 90, 0.15);
+      border-radius: 4px;
+      padding: 2rem;
+      margin: 2rem 0;
+    }
+
+    .demo-box h4 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem;
+      margin-bottom: 1.5rem;
+      color: var(--ink);
+    }
+
+    .demo-form-group {
+      margin-bottom: 1rem;
+    }
+
+    .demo-label {
+      display: block;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.65rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--dusk);
+      margin-bottom: 0.5rem;
+    }
+
+    .demo-input {
+      width: 100%;
+      padding: 0.8rem 1rem;
+      border: 1px solid rgba(232, 55, 90, 0.2);
+      border-radius: 2px;
+      font-family: 'Crimson Pro', serif;
+      font-size: 1rem;
+      color: var(--ink);
+      background: var(--rose-pale);
+      transition: border-color 0.2s, box-shadow 0.2s;
+      outline: none;
+    }
+
+    .demo-input:focus {
+      border-color: var(--rose);
+      box-shadow: 0 0 0 3px rgba(232, 55, 90, 0.12);
+    }
+
+    .demo-textarea {
+      width: 100%;
+      padding: 0.8rem 1rem;
+      border: 1px solid rgba(232, 55, 90, 0.2);
+      border-radius: 2px;
+      font-family: 'Crimson Pro', serif;
+      font-size: 1rem;
+      color: var(--ink);
+      background: var(--rose-pale);
+      resize: vertical;
+      min-height: 100px;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .demo-textarea:focus {
+      border-color: var(--rose);
+    }
+
+    .demo-select {
+      width: 100%;
+      padding: 0.8rem 1rem;
+      border: 1px solid rgba(232, 55, 90, 0.2);
+      border-radius: 2px;
+      font-family: 'Crimson Pro', serif;
+      font-size: 1rem;
+      color: var(--ink);
+      background: var(--rose-pale);
+      appearance: none;
+      outline: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M6 8L0 0h12z' fill='%23e8375a'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 1rem center;
+    }
+
+    .demo-btn {
+      background: var(--rose);
+      color: #fff;
+      border: none;
+      padding: 0.85rem 2.5rem;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.75rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      cursor: pointer;
+      border-radius: 2px;
+      transition: background 0.2s, transform 0.2s;
+    }
+
+    .demo-btn:hover {
+      background: var(--ink);
+      transform: translateY(-2px);
+    }
+
+    .demo-btn:active {
+      transform: translateY(0);
+    }
+
+    .demo-output {
+      margin-top: 1rem;
+      padding: 1rem 1.5rem;
+      background: var(--rose-pale);
+      border-left: 3px solid var(--rose);
+      font-style: italic;
+      color: var(--rose);
+      display: none;
+      font-size: 1rem;
+    }
+
+    /* ── SLIDER DEMO ── */
+    .slider-wrap {
+      margin: 1rem 0;
+    }
+
+    .love-slider {
+      width: 100%;
+      height: 6px;
+      -webkit-appearance: none;
+      background: linear-gradient(to right, var(--rose) 0%, var(--rose) var(--val, 50%), rgba(232, 55, 90, 0.15) var(--val, 50%));
+      border-radius: 3px;
+      outline: none;
+      cursor: pointer;
+    }
+
+    .love-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 20px;
+      height: 20px;
+      background: var(--rose);
+      border-radius: 50%;
+      border: 2px solid #fff;
+      box-shadow: 0 2px 8px rgba(232, 55, 90, 0.4);
+    }
+
+    .slider-val {
+      font-family: 'Space Mono', monospace;
+      font-size: 1.2rem;
+      color: var(--rose);
+      text-align: center;
+      margin-top: 0.5rem;
+      font-weight: 700;
+    }
+
+    /* ── FRAMEWORK CARDS ── */
+    .framework-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 1.5rem;
+      margin: 2rem 0;
+    }
+
+    .fw-card {
+      padding: 2rem;
+      border-radius: 4px;
+      background: #fff;
+      box-shadow: 0 4px 20px var(--smoke);
+      border-top: 4px solid transparent;
+      transition: transform 0.3s, box-shadow 0.3s;
+      cursor: default;
+    }
+
+    .fw-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 16px 40px rgba(232, 55, 90, 0.12);
+    }
+
+    .fw-card.react {
+      border-top-color: #61dafb;
+    }
+
+    .fw-card.angular {
+      border-top-color: #dd0031;
+    }
+
+    .fw-card.vue {
+      border-top-color: #4fc08d;
+    }
+
+    .fw-card.jquery {
+      border-top-color: #0769ad;
+    }
+
+    .fw-card.svelte {
+      border-top-color: #ff3e00;
+    }
+
+    .fw-card.next {
+      border-top-color: #000;
+    }
+
+    .fw-card .fw-icon {
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+      display: block;
+    }
+
+    .fw-card h4 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem;
+      margin-bottom: 0.5rem;
+      color: var(--ink);
+    }
+
+    .fw-card .fw-tagline {
+      font-size: 0.85rem;
+      color: var(--dusk);
+      font-style: italic;
+      margin-bottom: 1rem;
+    }
+
+    .fw-card .fw-features {
+      list-style: none;
+    }
+
+    .fw-card .fw-features li {
+      font-size: 0.9rem;
+      padding: 0.25rem 0;
+      color: var(--ink-soft);
+      padding-left: 1.2rem;
+      position: relative;
+    }
+
+    .fw-card .fw-features li::before {
+      content: '→';
+      position: absolute;
+      left: 0;
+      color: var(--rose);
+      font-size: 0.8rem;
+    }
+
+    /* ── DESIGN PRINCIPLE ── */
+    .design-principle {
+      display: flex;
+      align-items: flex-start;
+      gap: 1.5rem;
+      padding: 1.5rem;
+      background: #fff;
+      border-radius: 4px;
+      margin: 1rem 0;
+      box-shadow: 0 2px 15px var(--smoke);
+      transition: transform 0.2s;
+    }
+
+    .design-principle:hover {
+      transform: translateX(6px);
+    }
+
+    .dp-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.5rem;
+      font-weight: 900;
+      color: var(--rose-pale);
+      min-width: 50px;
+      line-height: 1;
+    }
+
+    .dp-content h4 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      margin-bottom: 0.4rem;
+      color: var(--ink);
+    }
+
+    .dp-content p {
+      font-size: 0.95rem;
+      color: var(--ink-soft);
+    }
+
+    /* ── COLOR SWATCHES ── */
+    .color-row {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin: 1.5rem 0;
+    }
+
+    .swatch {
+      flex: 1;
+      min-width: 80px;
+      border-radius: 4px;
+      overflow: hidden;
+      box-shadow: 0 2px 10px var(--smoke);
+    }
+
+    .swatch-color {
+      height: 60px;
+    }
+
+    .swatch-info {
+      padding: 0.5rem 0.75rem;
+      background: #fff;
+    }
+
+    .swatch-name {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.6rem;
+      display: block;
+      margin-bottom: 0.2rem;
+      color: var(--ink);
+    }
+
+    .swatch-meaning {
+      font-size: 0.8rem;
+      color: var(--ink-soft);
+    }
+
+    /* ── INFO BOX ── */
+    .info-box {
+      background: linear-gradient(135deg, var(--rose-pale), #fff);
+      border: 1px solid rgba(232, 55, 90, 0.15);
+      border-radius: 4px;
+      padding: 1.5rem 2rem;
+      margin: 2rem 0;
+    }
+
+    .info-box h4 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      color: var(--rose);
+      margin-bottom: 0.75rem;
+    }
+
+    .info-box p,
+    .info-box li {
+      font-size: 0.95rem;
+      color: var(--ink-soft);
+      margin-bottom: 0.4rem;
+    }
+
+    .info-box ul {
+      padding-left: 1.5rem;
+    }
+
+    .dark-section .info-box {
+      background: rgba(255, 255, 255, 0.06);
+      border-color: rgba(232, 55, 90, 0.2);
+    }
+
+    .dark-section .info-box h4 {
+      color: var(--rose-light);
+    }
+
+    .dark-section .info-box p,
+    .dark-section .info-box li {
+      color: rgba(255, 255, 255, 0.78);
+    }
+
+    /* ── SECTION SEPARATOR ── */
+    .section-sep {
+      height: 1px;
+      background: linear-gradient(to right, transparent, rgba(232, 55, 90, 0.2), transparent);
+      margin: 0 2rem;
+    }
+
+    /* ── EPILOGUE ── */
+    .epilogue {
+      background: var(--ink);
+      color: rgba(255, 255, 255, 0.7);
+      text-align: center;
+      padding: 6rem 2rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .epilogue::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 80% 60% at 50% 0%, rgba(232, 55, 90, 0.1) 0%, transparent 60%);
+    }
+
+    .epilogue h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 5vw, 4rem);
+      font-weight: 900;
+      font-style: italic;
+      color: #fff;
+      position: relative;
+      z-index: 1;
+      margin-bottom: 1rem;
+    }
+
+    .epilogue p {
+      font-size: 1.1rem;
+      max-width: 600px;
+      margin: 0 auto 0.75rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .epilogue .gold-text {
+      color: var(--gold-light);
+      font-size: 0.85rem;
+      font-family: 'Space Mono', monospace;
+      letter-spacing: 0.2em;
+    }
+
+    /* ── FADE IN ── */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ── RESPONSIVE ── */
+    @media(max-width: 768px) {
+      .chapter {
+        padding: 4rem 1.5rem;
+      }
+
+      .chapter-number {
+        font-size: 6rem;
+      }
+
+      .code-romance pre {
+        font-size: 0.7rem;
+      }
+
+      .love-table {
+        display: block;
+        overflow-x: auto;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      .triple-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media(max-width: 480px) {
+      .triple-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Section h3 headings consistent */
+    .section-h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem;
+      margin: 2.5rem 0 1rem;
+      color: var(--ink);
+    }
+
+    .dark-section .section-h3 {
+      color: #fff;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div id="reading-progress"></div>
+  <div class="hearts-bg" id="heartsContainer"></div>
+
+  <!-- ═══ HERO ═══ -->
+  <section class="hero" id="home">
+    <div class="hero-decoration hero-deco-1">❤</div>
+    <div class="hero-decoration hero-deco-2">❤</div>
+    <div class="hero-chapter-label">Web Development • Ek Complete Love Story</div>
+    <h1>Internet Ka<br><span>Pehla Pyaar</span></h1>
+    <p class="hero-subtitle">Jab HTML ne CSS se pehli baar aankhein milaayi, aur JavaScript ne uss kahani mein jaan daal
+      di...</p>
+    <div class="hero-scroll-hint">↓ Scroll to begin the journey ↓</div>
+  </section>
+
+  <!-- ═══ NAV ═══ -->
+  <nav class="sticky-nav">
+    <div class="nav-inner">
+      <a class="nav-logo" href="#home">Web Dev 💖</a>
+      <ul class="nav-links">
+        <li><a href="#ch1">Internet</a></li>
+        <li><a href="#ch2">Client-Server</a></li>
+        <li><a href="#ch3">HTML</a></li>
+        <li><a href="#ch4">CSS</a></li>
+        <li><a href="#ch5">JavaScript</a></li>
+        <li><a href="#ch6">ES6+</a></li>
+        <li><a href="#ch7">Frameworks</a></li>
+        <li><a href="#ch8">UI/UX</a></li>
+        <li><a href="#ch9">Tools</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- ═══════════════════ CHAPTER 1: INTERNET ═══════════════════ -->
+  <section id="ch1">
+    <div class="chapter fade-in">
+      <div class="chapter-number">01</div>
+      <div class="chapter-header">
+        <span class="chapter-label">Prologue · 1969 se Aaj Tak</span>
+        <h2 class="chapter-title">Internet Ka<br><em>Pehla Pehla Pyaar</em></h2>
+        <p class="chapter-subtitle">Jab computers ne pehli baar ek doosre se baat ki...</p>
+      </div>
+
+      <p>Ek zamana tha jab duniya ke computers akele the — jaise door shehron mein rehne wale do dil jo kabhie mile hi
+        nahi. Phir <strong>1969</strong> mein kuch pagal scientists ne socha: <em>"Kyun na inhe jod diya jaaye?"</em>
+        Aur wahi tha <strong>ARPANET</strong> ka janam — internet ki pehli love story! Sirf 4 computers aapas mein jude
+        the, aur pehla message sirf do letter bhejna possible hua — "LO" — phir system crash ho gaya. Phir bhi, yeh
+        shuruaat thi ek naye zamane ki!</p>
+
+      <div class="love-quote">
+        <p>"The internet is the world's largest library. It's just that all the books are on the floor."</p>
+        <cite>— Tim Berners-Lee, Web Ka Baap</cite>
+      </div>
+
+      <h3 class="section-h3">🌐 WWW Ka Janam — Web Ki Evolution</h3>
+
+      <div class="timeline">
+        <div class="timeline-item fade-in">
+          <div class="timeline-year">1969</div>
+          <h4>ARPANET — Pehla Connection!</h4>
+          <p>UCLA aur Stanford ke beech pehla computer connection! Pehla message "LOGIN" likhna tha — par sirf "LO"
+            bheja gaya phir crash. Love story ka shayad yahi andaaz hota hai! 😄</p>
+        </div>
+        <div class="timeline-item fade-in">
+          <div class="timeline-year">1989</div>
+          <h4>Tim Berners-Lee Ka Proposal</h4>
+          <p>CERN mein kaam karte hue World Wide Web ka pehla blueprint likha gaya. Jaise pehla love letter — seedha,
+            simple, dil se!</p>
+        </div>
+        <div class="timeline-item fade-in">
+          <div class="timeline-year">1991</div>
+          <h4>Pehli Website — Sirf Text, Sirf Pyaar</h4>
+          <p>Koi images nahi, koi rang nahi — bas ek seedha love letter jo duniya ne pehli baar padha! info.cern.ch —
+            aaj bhi accessible hai!</p>
+        </div>
+        <div class="timeline-item fade-in">
+          <div class="timeline-year">1993</div>
+          <h4>Mosaic Browser — Rang Aaye Zindagi Mein!</h4>
+          <p>Pehla browser jisme images dikhti thi. Ab web ne rang dikhana shuru kiya — jaise pyaar mein colors aate
+            hain!</p>
+        </div>
+        <div class="timeline-item fade-in">
+          <div class="timeline-year">1998</div>
+          <h4>Google Ka Janam — Smart Matchmaker!</h4>
+          <p>Larry Page aur Sergey Brin ne Stanford ke garage mein Google banaya. Internet ka sabse bada matchmaker aa
+            gaya!</p>
+        </div>
+        <div class="timeline-item fade-in">
+          <div class="timeline-year">2004</div>
+          <h4>Facebook — Web Social Ho Gaya</h4>
+          <p>Ab log sirf padhte nahi the — likhne bhi lage, share karne bhi lage. Web 2.0 ka dil dhadakne laga!</p>
+        </div>
+        <div class="timeline-item fade-in">
+          <div class="timeline-year">2007</div>
+          <h4>iPhone — Pyaar Jeb Mein!</h4>
+          <p>Internet ab aapki jeb mein aa gaya. Mobile web ka ek naya adhyaya shuru hua. Mobile-first design ki
+            zaroorat padi!</p>
+        </div>
+        <div class="timeline-item fade-in">
+          <div class="timeline-year">2023+</div>
+          <h4>AI Era — Intelligent Pyaar</h4>
+          <p>ChatGPT, AI websites, generative content — web ab sirf passive nahi, intelligent hai. Jaise ek aisa saathi
+            jo aapko bina bole samjhe!</p>
+        </div>
+      </div>
+
+      <div class="ornament-divider">✦ ✦ ✦</div>
+
+      <h3 class="section-h3">🏠 URL — Internet Ka Love Address</h3>
+      <div class="code-romance" data-filename="address.txt">
+        <pre><span class="cmt">// Jaise ghar ka pura address, waise URL ka pura structure:</span>
+
+<span class="str">https</span>://<span class="kw">www</span>.<span class="tag">lovestory</span>.<span class="attr">com</span>:<span class="num">443</span>/<span class="fn">chapter</span>?<span class="val">q=pehla+pyaar</span>#section1
+
+  │       │         │        │    │             │          │
+  │       │         │        │    │             │          └── Fragment
+  │       │         │        │    │             └──────────── Query
+  │       │         │        │    └────────────────────────── Port
+  │       │         │        └─────────────────────────────── Domain
+  │       │         └──────────────────────────────────────── Subdomain
+  └───────────────────────────────────────────────────────── Protocol</pre>
+      </div>
+
+      <div class="dual-grid">
+        <div class="dual-card">
+          <span class="card-icon">📖</span>
+          <h4>Web 1.0 — Read Only</h4>
+          <p>Sirf padhna. Jaise love letter milna — lekin jawab nahi likh sakte! Pure <em>read-only</em> duniya. Static
+            HTML pages, koi interaction nahi.</p>
+        </div>
+        <div class="dual-card accent">
+          <span class="card-icon">💬</span>
+          <h4>Web 2.0 — Read + Write</h4>
+          <p>Likhna, share karna, comment karna! Jaise do-taraf ka pyaar — social media ka zamana! Dynamic content,
+            user-generated.</p>
+        </div>
+      </div>
+
+      <h3 class="section-h3">🔍 Search Engine — Internet Ka Matchmaker</h3>
+      <div class="story-card" data-icon="🔎">
+        <h3>Google Kaam Kaise Karta Hai?</h3>
+        <div class="tag-cloud">
+          <span class="pill">Crawling 🕷️</span>
+          <span class="pill">Indexing 📚</span>
+          <span class="pill">Ranking 🏆</span>
+          <span class="pill">SEO ✨</span>
+          <span class="pill">PageRank 📊</span>
+        </div>
+        <p><strong>Crawling</strong> — Google ke bots (Googlebot) internet par ghoomte hain, har website visit karte
+          hain. Jaise shaadi ka proposal dhoondne wala agent!</p>
+        <p style="margin-top:0.5rem"><strong>Indexing</strong> — Jo dekha, usse database mein store kiya. Jaise
+          matchmaker apni diary mein likhe! Billions of pages indexed hain.</p>
+        <p style="margin-top:0.5rem"><strong>PageRank Algorithm</strong> — Google decide karta hai kaun sa page best
+          hai. Jitne zyada links kisi page ko point karte hain, utna important woh page — jaise shaadi mein
+          recommendations!</p>
+        <p style="margin-top:0.5rem"><strong>Ranking</strong> — Best results pehle dikhao. 200+ factors consider hote
+          hain — content quality, backlinks, speed, mobile-friendliness!</p>
+      </div>
+
+      <h3 class="section-h3">💻 Website vs Web Application</h3>
+      <div class="triple-grid">
+        <div class="triple-card">
+          <span class="tc-icon">📰</span>
+          <h4>Static Website</h4>
+          <p>HTML files sirf serve hoti hain. Content change nahi hota. Blog, portfolio — fast aur simple!</p>
+        </div>
+        <div class="triple-card">
+          <span class="tc-icon">⚡</span>
+          <h4>Dynamic Website</h4>
+          <p>Server se data aata hai, page change hota hai. News sites, e-commerce — real-time content!</p>
+        </div>
+        <div class="triple-card">
+          <span class="tc-icon">🚀</span>
+          <h4>Web Application</h4>
+          <p>Full interaction — Gmail, Google Docs, Facebook. Jaise smart ghar — sab kuch control hota hai!</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="section-sep"></div>
+
+  <!-- ═══════════════════ CHAPTER 2: CLIENT-SERVER ═══════════════════ -->
+  <div class="dark-section" id="ch2">
+    <div class="chapter fade-in">
+      <div class="chapter-number" style="-webkit-text-stroke-color: rgba(255,255,255,0.06);">02</div>
+      <div class="chapter-header">
+        <span class="chapter-label">Chapter 2 · Baat Karne Ka Tarika</span>
+        <h2 class="chapter-title">Client & Server —<br><em>Ek Doosre Ke Liye</em></h2>
+        <p class="chapter-subtitle">Request bhejo, response pao. Sada hi!</p>
+      </div>
+
+      <div class="dual-grid">
+        <div class="dual-card">
+          <span class="card-icon">💻</span>
+          <h4>Client (Browser)</h4>
+          <p>Jo maangta hai. Jaise aap restaurant mein baithke waiter ko order dete ho — aapka browser request bhejta
+            hai! Chrome, Firefox, Safari — yeh sab clients hain.</p>
+        </div>
+        <div class="dual-card">
+          <span class="card-icon">🖥️</span>
+          <h4>Server</h4>
+          <p>Jo deta hai. Jaise kitchen se chef khana banake bhejta hai — server files bhejta hai! Apache, Nginx,
+            Node.js — yeh popular servers hain.</p>
+        </div>
+      </div>
+
+      <h3 class="section-h3">🔄 Request-Response Cycle — Baat Kaise Hoti Hai</h3>
+      <div class="code-romance" data-filename="request-response.txt">
+        <pre><span class="cmt">// Step-by-step: Aap Google.com kholte ho...</span>
+
+<span class="num">1.</span> Aap type karte ho: <span class="str">google.com</span>
+<span class="num">2.</span> Browser puchta hai DNS se: <span class="kw">"google.com ka IP kya hai?"</span>
+<span class="num">3.</span> DNS jawab deta hai: <span class="str">142.250.1.1</span>
+<span class="num">4.</span> Browser server se connect karta hai (<span class="tag">TCP Handshake</span>)
+<span class="num">5.</span> Browser request bhejta hai:
+   <span class="attr">GET</span> / <span class="val">HTTP/1.1</span>
+   <span class="tag">Host:</span> <span class="str">google.com</span>
+<span class="num">6.</span> Server HTML file bhejta hai (<span class="fn">Response 200 OK</span>)
+<span class="num">7.</span> Browser HTML parse karta hai
+<span class="num">8.</span> CSS, JS, Images ke liye aur requests
+<span class="num">9.</span> <span class="str">Page render ho jaata hai! 🎉</span></pre>
+      </div>
+
+      <h3 class="section-h3">🔒 HTTP vs HTTPS — Khuli Baat ya Raaz?</h3>
+      <div class="story-card" data-icon="🔓">
+        <h3>HTTP — Khuli Chithi</h3>
+        <p>HTTP mein data openly travel karta hai. <em>Koi bhi sun sakta hai — jaise public mein love letter
+            padhna!</em> Port 80 use hota hai.</p>
+        <div class="code-romance" data-filename="http-request.txt" style="margin-top:1rem">
+          <pre><span class="kw">GET</span> /lovestory.html <span class="attr">HTTP/1.1</span>
+<span class="tag">Host:</span> <span class="str">www.lovestory.com</span>
+<span class="tag">User-Agent:</span> <span class="str">Chrome/120.0</span>
+<span class="tag">Accept:</span> <span class="str">text/html,application/json</span>
+<span class="tag">Accept-Language:</span> <span class="str">hi,en;q=0.9</span>
+<span class="tag">Cookie:</span> <span class="str">session=abc123</span></pre>
+        </div>
+      </div>
+
+      <div class="story-card" data-icon="🔐">
+        <h3>HTTPS — Lock Wali Chithi 💖</h3>
+        <p>SSL/TLS certificate se data encrypt hota hai. <em>Sirf aap aur server samjhte hain — private love
+            letter!</em> Port 443 use hota hai.</p>
+        <div class="tag-cloud">
+          <span class="pill gold">🔒 SSL/TLS Encrypt</span>
+          <span class="pill gold">✅ Google Trusted</span>
+          <span class="pill gold">📈 Better SEO</span>
+          <span class="pill gold">💳 Safe Payments</span>
+          <span class="pill gold">🛡️ Data Integrity</span>
+        </div>
+        <p style="margin-top:0.75rem; color:var(--ink-soft);">TLS Handshake mein: client aur server pehle ek secret key
+          share karte hain (asymmetric encryption), phir uss key se saari baat chhupate hain (symmetric encryption).
+          Jaise ek secret language sirf dono ke beech!</p>
+      </div>
+
+      <h3 class="section-h3">📟 HTTP Status Codes — Pyaar Ka Status!</h3>
+      <div class="status-grid">
+        <div class="status-card ok">
+          <div class="status-num">200</div>
+          <p>OK — Sab Sahi!</p>
+          <p class="status-story">"Ha, mil gaya! Main hun yahan!" 💚</p>
+        </div>
+        <div class="status-card ok">
+          <div class="status-num">201</div>
+          <p>Created</p>
+          <p class="status-story">"Naya record create ho gaya!" ✨</p>
+        </div>
+        <div class="status-card redirect">
+          <div class="status-num">301</div>
+          <p>Moved Permanently</p>
+          <p class="status-story">"Main shift ho gaya!" 🏠</p>
+        </div>
+        <div class="status-card redirect">
+          <div class="status-num">304</div>
+          <p>Not Modified</p>
+          <p class="status-story">"Kuch nahi badla, cache use karo!" 💾</p>
+        </div>
+        <div class="status-card error">
+          <div class="status-num">400</div>
+          <p>Bad Request</p>
+          <p class="status-story">"Aapka sawaal galat hai!" 😕</p>
+        </div>
+        <div class="status-card error">
+          <div class="status-num">401</div>
+          <p>Unauthorized</p>
+          <p class="status-story">"Pehle login karo!" 🔑</p>
+        </div>
+        <div class="status-card error">
+          <div class="status-num">403</div>
+          <p>Forbidden</p>
+          <p class="status-story">"Yahan aane ki permission nahi!" 🚫</p>
+        </div>
+        <div class="status-card error">
+          <div class="status-num">404</div>
+          <p>Not Found</p>
+          <p class="status-story">"Yeh love letter nahi mila!" 💔</p>
+        </div>
+        <div class="status-card server">
+          <div class="status-num">500</div>
+          <p>Server Error</p>
+          <p class="status-story">"Mera dil toot gaya!" 😢</p>
+        </div>
+        <div class="status-card server">
+          <div class="status-num">503</div>
+          <p>Service Unavailable</p>
+          <p class="status-story">"Server thaka hua hai, baad mein aao!" 😴</p>
+        </div>
+      </div>
+
+      <h3 class="section-h3">📖 DNS — Internet Ki Phonebook</h3>
+      <p>DNS (Domain Name System) jaise aapka purana contact register — naam yaad hai (google.com), number (IP:
+        142.250.1.1) nahi yaad. DNS dhundhke de deta hai instantly!</p>
+
+      <table class="love-table" style="background:#fff; color:var(--ink);">
+        <thead>
+          <tr>
+            <th>DNS Record</th>
+            <th>Kya Karta Hai</th>
+            <th>Love Story Mein</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>A Record</strong></td>
+            <td>Domain → IPv4 Address</td>
+            <td>Naam se ghar ka address</td>
+          </tr>
+          <tr>
+            <td><strong>AAAA Record</strong></td>
+            <td>Domain → IPv6 Address</td>
+            <td>Naye style ka address!</td>
+          </tr>
+          <tr>
+            <td><strong>CNAME</strong></td>
+            <td>www → root domain</td>
+            <td>Nickname → asli naam</td>
+          </tr>
+          <tr>
+            <td><strong>MX Record</strong></td>
+            <td>Email server</td>
+            <td>Love letter kahan bhejein?</td>
+          </tr>
+          <tr>
+            <td><strong>TXT Record</strong></td>
+            <td>Verification info</td>
+            <td>ID proof — "Main hi hun!"</td>
+          </tr>
+          <tr>
+            <td><strong>NS Record</strong></td>
+            <td>Nameserver info</td>
+            <td>Directory ka manager kaun hai?</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3 class="section-h3">🌐 HTTP Methods — Baat Karne Ke Tarike</h3>
+      <div class="triple-grid">
+        <div class="triple-card">
+          <span class="tc-icon">📥</span>
+          <h4>GET</h4>
+          <p>Data maangna. Safe & idempotent. "Mujhe love story do!" URL mein data dikhta hai.</p>
+        </div>
+        <div class="triple-card">
+          <span class="tc-icon">📤</span>
+          <h4>POST</h4>
+          <p>Naya data bhejna. "Yeh meri love story hai!" Body mein data — secure!</p>
+        </div>
+        <div class="triple-card">
+          <span class="tc-icon">✏️</span>
+          <h4>PUT</h4>
+          <p>Pura data update karna. "Meri story badal do — completely!"</p>
+        </div>
+        <div class="triple-card">
+          <span class="tc-icon">🔧</span>
+          <h4>PATCH</h4>
+          <p>Partial update. "Sirf naam badal do, baaki same rakhna!"</p>
+        </div>
+        <div class="triple-card">
+          <span class="tc-icon">🗑️</span>
+          <h4>DELETE</h4>
+          <p>Data hatana. "Yeh purani story hata do!" Destructive — sochke karo!</p>
+        </div>
+        <div class="triple-card">
+          <span class="tc-icon">❓</span>
+          <h4>OPTIONS</h4>
+          <p>Kya-kya possible hai? "Server, tu kya-kya support karta hai?" CORS mein use hota hai.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-sep"></div>
+
+  <!-- ═══════════════════ CHAPTER 3: HTML ═══════════════════ -->
+  <section id="ch3">
+    <div class="chapter fade-in">
+      <div class="chapter-number">03</div>
+      <div class="chapter-header">
+        <span class="chapter-label">Chapter 3 · Love Letter Ka Format</span>
+        <h2 class="chapter-title">HTML —<br><em>Structure Ka Pyaar</em></h2>
+        <p class="chapter-subtitle">1991 mein likha gaya tha pehla HTML — tab se aaj tak yahi love letter ka format hai!
+        </p>
+      </div>
+
+      <div class="code-romance" data-filename="my-first-love-letter.html">
+        <pre><span class="tag">&lt;!DOCTYPE html&gt;</span>          <span class="cmt">← "Main HTML5 hun!"</span>
+<span class="tag">&lt;html</span> <span class="attr">lang=</span><span class="str">"hi"</span><span class="tag">&gt;</span>           <span class="cmt">← Bhasha batao</span>
+  <span class="tag">&lt;head&gt;</span>                  <span class="cmt">← Envelope ke bahar ka likha</span>
+    <span class="tag">&lt;title&gt;</span><span class="str">My Love Story</span><span class="tag">&lt;/title&gt;</span>
+    <span class="tag">&lt;meta</span> <span class="attr">charset=</span><span class="str">"UTF-8"</span><span class="tag">&gt;</span>
+    <span class="tag">&lt;meta</span> <span class="attr">name=</span><span class="str">"viewport"</span> <span class="attr">content=</span><span class="str">"width=device-width, initial-scale=1"</span><span class="tag">&gt;</span>
+    <span class="tag">&lt;link</span> <span class="attr">rel=</span><span class="str">"stylesheet"</span> <span class="attr">href=</span><span class="str">"style.css"</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;/head&gt;</span>
+  <span class="tag">&lt;body&gt;</span>                  <span class="cmt">← Asli message</span>
+    <span class="tag">&lt;header&gt;</span>
+      <span class="tag">&lt;h1&gt;</span><span class="str">I Love You!</span><span class="tag">&lt;/h1&gt;</span>
+    <span class="tag">&lt;/header&gt;</span>
+    <span class="tag">&lt;main&gt;</span>
+      <span class="tag">&lt;p&gt;</span><span class="str">You are my sunshine 🌟</span><span class="tag">&lt;/p&gt;</span>
+    <span class="tag">&lt;/main&gt;</span>
+    <span class="tag">&lt;script</span> <span class="attr">src=</span><span class="str">"script.js"</span><span class="tag">&gt;&lt;/script&gt;</span>
+  <span class="tag">&lt;/body&gt;</span>
+<span class="tag">&lt;/html&gt;</span></pre>
+      </div>
+
+      <h3 class="section-h3">✍️ Text Formatting — Love Letter Ka Style</h3>
+      <div class="code-romance" data-filename="formatting.html">
+        <pre><span class="tag">&lt;h1&gt;</span><span class="str">Sabse Bada Pyaar</span><span class="tag">&lt;/h1&gt;</span>      <span class="cmt">← Most important (ek hi h1!)</span>
+<span class="tag">&lt;h2&gt;</span><span class="str">Chapter Title</span><span class="tag">&lt;/h2&gt;</span>          <span class="cmt">← Doosri importance</span>
+<span class="tag">&lt;b&gt;</span><span class="str">Bold</span><span class="tag">&lt;/b&gt;</span>                     <span class="cmt">← Visual bold</span>
+<span class="tag">&lt;strong&gt;</span><span class="str">Important</span><span class="tag">&lt;/strong&gt;</span>    <span class="cmt">← Semantic importance</span>
+<span class="tag">&lt;i&gt;</span><span class="str">Italic</span><span class="tag">&lt;/i&gt;</span>                   <span class="cmt">← Visual italic</span>
+<span class="tag">&lt;em&gt;</span><span class="str">Emphasized</span><span class="tag">&lt;/em&gt;</span>            <span class="cmt">← Semantic emphasis</span>
+<span class="tag">&lt;u&gt;</span><span class="str">Underline</span><span class="tag">&lt;/u&gt;</span>               <span class="cmt">← "I love YOU!"</span>
+<span class="tag">&lt;mark&gt;</span><span class="str">Highlighted</span><span class="tag">&lt;/mark&gt;</span>       <span class="cmt">← Yellow highlight</span>
+<span class="tag">&lt;del&gt;</span><span class="str">Pehla pyaar</span><span class="tag">&lt;/del&gt;</span>         <span class="cmt">← Strikethrough</span>
+<span class="tag">&lt;ins&gt;</span><span class="str">Naya pyaar</span><span class="tag">&lt;/ins&gt;</span>          <span class="cmt">← Inserted text</span>
+<span class="tag">&lt;code&gt;</span><span class="str">console.log('love')</span><span class="tag">&lt;/code&gt;</span> <span class="cmt">← Code snippet</span>
+<span class="tag">&lt;blockquote&gt;</span><span class="str">Famous quote</span><span class="tag">&lt;/blockquote&gt;</span> <span class="cmt">← Long quote</span>
+<span class="tag">&lt;abbr</span> <span class="attr">title=</span><span class="str">"HyperText Markup Language"</span><span class="tag">&gt;</span><span class="str">HTML</span><span class="tag">&lt;/abbr&gt;</span></pre>
+      </div>
+
+      <h3 class="section-h3">🔗 Links — Ek Page Se Doosre Ka Rishta</h3>
+      <div class="code-romance" data-filename="links.html">
+        <pre><span class="cmt">&lt;!-- 1. External Link --&gt;</span>
+<span class="tag">&lt;a</span> <span class="attr">href=</span><span class="str">"https://google.com"</span> <span class="attr">target=</span><span class="str">"_blank"</span> <span class="attr">rel=</span><span class="str">"noopener"</span><span class="tag">&gt;</span><span class="str">Google</span><span class="tag">&lt;/a&gt;</span>
+
+<span class="cmt">&lt;!-- 2. Internal Link --&gt;</span>
+<span class="tag">&lt;a</span> <span class="attr">href=</span><span class="str">"about.html"</span><span class="tag">&gt;</span><span class="str">About Page</span><span class="tag">&lt;/a&gt;</span>
+
+<span class="cmt">&lt;!-- 3. Anchor Link (same page) --&gt;</span>
+<span class="tag">&lt;a</span> <span class="attr">href=</span><span class="str">"#section1"</span><span class="tag">&gt;</span><span class="str">Jump to Section 1</span><span class="tag">&lt;/a&gt;</span>
+
+<span class="cmt">&lt;!-- 4. Email Link --&gt;</span>
+<span class="tag">&lt;a</span> <span class="attr">href=</span><span class="str">"mailto:love@lovestory.com"</span><span class="tag">&gt;</span><span class="str">Email Bhejo</span><span class="tag">&lt;/a&gt;</span>
+
+<span class="cmt">&lt;!-- 5. Phone Link --&gt;</span>
+<span class="tag">&lt;a</span> <span class="attr">href=</span><span class="str">"tel:+9779812345678"</span><span class="tag">&gt;</span><span class="str">Call Karo</span><span class="tag">&lt;/a&gt;</span>
+
+<span class="cmt">&lt;!-- 6. Download Link --&gt;</span>
+<span class="tag">&lt;a</span> <span class="attr">href=</span><span class="str">"loveletter.pdf"</span> <span class="attr">download=</span><span class="str">"my-letter.pdf"</span><span class="tag">&gt;</span><span class="str">Download</span><span class="tag">&lt;/a&gt;</span></pre>
+      </div>
+
+      <h3 class="section-h3">🖼️ Images — Love Story Mein Photos</h3>
+      <div class="code-romance" data-filename="images.html">
+        <pre><span class="cmt">&lt;!-- Basic image --&gt;</span>
+<span class="tag">&lt;img</span> <span class="attr">src=</span><span class="str">"photo.jpg"</span> <span class="attr">alt=</span><span class="str">"Couple holding hands"</span><span class="tag">&gt;</span>
+
+<span class="cmt">&lt;!-- Responsive image --&gt;</span>
+<span class="tag">&lt;img</span> <span class="attr">src=</span><span class="str">"photo.jpg"</span>
+     <span class="attr">alt=</span><span class="str">"Our first date"</span>
+     <span class="attr">width=</span><span class="str">"300"</span> <span class="attr">height=</span><span class="str">"200"</span>
+     <span class="attr">loading=</span><span class="str">"lazy"</span>
+     <span class="attr">srcset=</span><span class="str">"photo-sm.jpg 480w, photo-lg.jpg 1080w"</span><span class="tag">&gt;</span>
+
+<span class="cmt">&lt;!-- Figure with caption --&gt;</span>
+<span class="tag">&lt;figure&gt;</span>
+  <span class="tag">&lt;img</span> <span class="attr">src=</span><span class="str">"proposal.jpg"</span> <span class="attr">alt=</span><span class="str">"Proposal moment"</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;figcaption&gt;</span><span class="str">The day I said yes! 💍</span><span class="tag">&lt;/figcaption&gt;</span>
+<span class="tag">&lt;/figure&gt;</span></pre>
+      </div>
+
+      <h3 class="section-h3">📋 Lists — Pyaar Ki Laundry List!</h3>
+      <div class="dual-grid">
+        <div class="dual-card">
+          <span class="card-icon">•</span>
+          <h4>&lt;ul&gt; — Unordered List</h4>
+          <p>Bullet wali list. <em>"Jo mujhe pasand hai usmein..."</em><br>• Your smile<br>• Your laugh<br>• Your coding
+            skills 💻<br>• Style: disc, circle, square</p>
+        </div>
+        <div class="dual-card accent">
+          <span class="card-icon">1.</span>
+          <h4>&lt;ol&gt; — Ordered List</h4>
+          <p>Number wali ranking.<br>1. You are my #1<br>2. You make me happy<br>3. You complete me 💖<br>• Style: 1,2 |
+            a,b | I,II</p>
+        </div>
+      </div>
+
+      <h3 class="section-h3">📊 Tables — Data Ka Love Album</h3>
+      <div class="code-romance" data-filename="table.html">
+        <pre><span class="tag">&lt;table&gt;</span>
+  <span class="tag">&lt;thead&gt;</span>
+    <span class="tag">&lt;tr&gt;</span>
+      <span class="tag">&lt;th</span> <span class="attr">colspan=</span><span class="str">"2"</span><span class="tag">&gt;</span><span class="str">Love Stats</span><span class="tag">&lt;/th&gt;</span>  <span class="cmt">← 2 columns merge</span>
+    <span class="tag">&lt;/tr&gt;</span>
+    <span class="tag">&lt;tr&gt;</span>
+      <span class="tag">&lt;th&gt;</span><span class="str">Name</span><span class="tag">&lt;/th&gt;</span> <span class="tag">&lt;th&gt;</span><span class="str">Love %</span><span class="tag">&lt;/th&gt;</span>
+    <span class="tag">&lt;/tr&gt;</span>
+  <span class="tag">&lt;/thead&gt;</span>
+  <span class="tag">&lt;tbody&gt;</span>
+    <span class="tag">&lt;tr&gt;</span>
+      <span class="tag">&lt;td</span> <span class="attr">rowspan=</span><span class="str">"2"</span><span class="tag">&gt;</span><span class="str">Raj</span><span class="tag">&lt;/td&gt;</span>  <span class="cmt">← 2 rows merge</span>
+      <span class="tag">&lt;td&gt;</span><span class="str">100%</span><span class="tag">&lt;/td&gt;</span>
+    <span class="tag">&lt;/tr&gt;</span>
+    <span class="tag">&lt;tr&gt;&lt;td&gt;</span><span class="str">Always!</span><span class="tag">&lt;/td&gt;&lt;/tr&gt;</span>
+  <span class="tag">&lt;/tbody&gt;</span>
+  <span class="tag">&lt;tfoot&gt;</span>
+    <span class="tag">&lt;tr&gt;&lt;td&gt;</span><span class="str">Total</span><span class="tag">&lt;/td&gt;&lt;td&gt;</span><span class="str">∞</span><span class="tag">&lt;/td&gt;&lt;/tr&gt;</span>
+  <span class="tag">&lt;/tfoot&gt;</span>
+<span class="tag">&lt;/table&gt;</span></pre>
+      </div>
+
+      <h3 class="section-h3">📝 Forms — Pyaar Ka Application Form!</h3>
+      <div class="demo-box">
+        <h4>💌 Live Demo: Share Your Love Story</h4>
+        <div class="demo-form-group">
+          <label class="demo-label">Aapka Naam</label>
+          <input type="text" class="demo-input" id="demoName" placeholder="Jaise: Raj ya Simran...">
+        </div>
+        <div class="demo-form-group">
+          <label class="demo-label">Favorite Programming Language</label>
+          <select class="demo-select" id="demoLang">
+            <option value="">Chuniye...</option>
+            <option value="JavaScript">JavaScript 💛</option>
+            <option value="Python">Python 🐍</option>
+            <option value="Java">Java ☕</option>
+            <option value="HTML">HTML ❤️</option>
+            <option value="CSS">CSS 🎨</option>
+          </select>
+        </div>
+        <div class="demo-form-group">
+          <label class="demo-label">Love Percentage 💖</label>
+          <div class="slider-wrap">
+            <input type="range" class="love-slider" id="loveSlider" min="0" max="100" value="85"
+              oninput="updateSlider(this)">
+            <div class="slider-val" id="sliderVal">85%</div>
+          </div>
+        </div>
+        <div class="demo-form-group">
+          <label class="demo-label">Apni Love Story Likho</label>
+          <textarea class="demo-textarea" id="demoStory"
+            placeholder="Ek baar ek coder tha jo HTML se pyaar karta tha..."></textarea>
+        </div>
+        <button class="demo-btn" onclick="submitDemo()">💌 Submit Kar Love Story</button>
+        <div class="demo-output" id="demoOutput"></div>
+      </div>
+
+      <h3 class="section-h3">🏗️ Semantic HTML — Meaningful Love</h3>
+      <div class="code-romance" data-filename="semantic.html">
+        <pre><span class="cmt">&lt;!-- ❌ Non-Semantic --&gt;</span>
+<span class="tag">&lt;div</span> <span class="attr">class=</span><span class="str">"header"</span><span class="tag">&gt;</span>Header<span class="tag">&lt;/div&gt;</span>
+<span class="tag">&lt;div</span> <span class="attr">class=</span><span class="str">"nav"</span><span class="tag">&gt;</span>Navigation<span class="tag">&lt;/div&gt;</span>
+
+<span class="cmt">&lt;!-- ✅ Semantic: Google samjhe, Accessible! --&gt;</span>
+<span class="tag">&lt;header&gt;</span>   <span class="cmt">← Top section</span>
+<span class="tag">&lt;nav&gt;</span>      <span class="cmt">← Navigation menu</span>
+<span class="tag">&lt;main&gt;</span>     <span class="cmt">← Primary content</span>
+<span class="tag">&lt;article&gt;</span>  <span class="cmt">← Standalone content</span>
+<span class="tag">&lt;section&gt;</span>  <span class="cmt">← Related content group</span>
+<span class="tag">&lt;aside&gt;</span>    <span class="cmt">← Side content/sidebar</span>
+<span class="tag">&lt;figure&gt;</span>   <span class="cmt">← Media with caption</span>
+<span class="tag">&lt;time&gt;</span>     <span class="cmt">← Date/time</span>
+<span class="tag">&lt;footer&gt;</span>   <span class="cmt">← Bottom section</span>
+<span class="tag">&lt;details&gt;</span>  <span class="cmt">← Expandable section</span>
+<span class="tag">&lt;summary&gt;</span>  <span class="cmt">← Heading for details</span></pre>
+      </div>
+
+      <h3 class="section-h3">🎥 Audio, Video & Multimedia</h3>
+      <div class="code-romance" data-filename="multimedia.html">
+        <pre><span class="cmt">&lt;!-- Audio --&gt;</span>
+<span class="tag">&lt;audio</span> <span class="attr">controls</span> <span class="attr">autoplay</span> <span class="attr">loop</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;source</span> <span class="attr">src=</span><span class="str">"love-song.mp3"</span> <span class="attr">type=</span><span class="str">"audio/mpeg"</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;source</span> <span class="attr">src=</span><span class="str">"love-song.ogg"</span> <span class="attr">type=</span><span class="str">"audio/ogg"</span><span class="tag">&gt;</span>
+<span class="tag">&lt;/audio&gt;</span>
+
+<span class="cmt">&lt;!-- Video with poster --&gt;</span>
+<span class="tag">&lt;video</span> <span class="attr">controls</span> <span class="attr">poster=</span><span class="str">"thumb.jpg"</span> <span class="attr">preload=</span><span class="str">"metadata"</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;source</span> <span class="attr">src=</span><span class="str">"story.mp4"</span> <span class="attr">type=</span><span class="str">"video/mp4"</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;track</span> <span class="attr">kind=</span><span class="str">"subtitles"</span> <span class="attr">src=</span><span class="str">"subs.vtt"</span> <span class="attr">label=</span><span class="str">"Hindi"</span><span class="tag">&gt;</span>
+<span class="tag">&lt;/video&gt;</span>
+
+<span class="cmt">&lt;!-- Canvas (JavaScript se drawing!) --&gt;</span>
+<span class="tag">&lt;canvas</span> <span class="attr">id=</span><span class="str">"myCanvas"</span> <span class="attr">width=</span><span class="str">"400"</span> <span class="attr">height=</span><span class="str">"200"</span><span class="tag">&gt;&lt;/canvas&gt;</span></pre>
+      </div>
+
+      <div class="love-quote">
+        <p>Semantic HTML likhna matlab apni feelings clearly express karna — naki "div div div" bolke confuse karna!</p>
+        <cite>— Every Good Developer</cite>
+      </div>
+    </div>
+  </section>
+
+  <div class="section-sep"></div>
+
+  <!-- ═══════════════════ CHAPTER 4: CSS ═══════════════════ -->
+  <div class="dark-section" id="ch4">
+    <div class="chapter fade-in">
+      <div class="chapter-number" style="-webkit-text-stroke-color:rgba(255,255,255,0.05);">04</div>
+      <div class="chapter-header">
+        <span class="chapter-label">Chapter 4 · Website Ka Makeup</span>
+        <h2 class="chapter-title">CSS —<br><em>Beauty Ka Jaadu</em></h2>
+        <p class="chapter-subtitle">Without CSS, sabkuch black & white. CSS ke saath — duniya rang-birangi!</p>
+      </div>
+
+      <div class="code-romance" data-filename="love-styles.css">
+        <pre><span class="cmt">/* CSS Syntax */</span>
+<span class="fn">selector</span> {
+    <span class="attr">property</span>: <span class="val">value</span>;
+}
+
+<span class="cmt">/* 3 Ways to add CSS */</span>
+<span class="cmt">/* 1. Inline */</span>
+<span class="tag">&lt;h1</span> <span class="attr">style=</span><span class="str">"color:red"</span><span class="tag">&gt;</span>
+
+<span class="cmt">/* 2. Internal (head mein) */</span>
+<span class="tag">&lt;style&gt;</span> <span class="fn">h1</span> { <span class="attr">color</span>: <span class="val">red</span>; } <span class="tag">&lt;/style&gt;</span>
+
+<span class="cmt">/* 3. External (best practice!) */</span>
+<span class="tag">&lt;link</span> <span class="attr">rel=</span><span class="str">"stylesheet"</span> <span class="attr">href=</span><span class="str">"style.css"</span><span class="tag">&gt;</span></pre>
+      </div>
+
+      <h3 class="section-h3">🎯 CSS Selectors — Kisko Design Karna Hai?</h3>
+      <table class="love-table" style="background:#fff; color:var(--ink);">
+        <thead>
+          <tr>
+            <th>Selector</th>
+            <th>Syntax</th>
+            <th>Love Story</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Element</td>
+            <td><code>p { }</code></td>
+            <td>Sabhi paragraphs ek saath!</td>
+          </tr>
+          <tr>
+            <td>Class</td>
+            <td><code>.love { }</code></td>
+            <td>Sirf jo group mein hain!</td>
+          </tr>
+          <tr>
+            <td>ID</td>
+            <td><code>#hero { }</code></td>
+            <td>Sirf ek — unique pyaar!</td>
+          </tr>
+          <tr>
+            <td>Universal</td>
+            <td><code>* { }</code></td>
+            <td>Sab pe lagao — mass love!</td>
+          </tr>
+          <tr>
+            <td>Hover</td>
+            <td><code>a:hover { }</code></td>
+            <td>Mouse rakhne pe blush!</td>
+          </tr>
+          <tr>
+            <td>Child</td>
+            <td><code>div > p { }</code></td>
+            <td>Direct bachche sirf!</td>
+          </tr>
+          <tr>
+            <td>Adjacent</td>
+            <td><code>h1 + p { }</code></td>
+            <td>Turant baad wala!</td>
+          </tr>
+          <tr>
+            <td>Attribute</td>
+            <td><code>input[type="text"]</code></td>
+            <td>Specific type ke elements!</td>
+          </tr>
+          <tr>
+            <td>nth-child</td>
+            <td><code>li:nth-child(2)</code></td>
+            <td>Dusra element only!</td>
+          </tr>
+          <tr>
+            <td>Not</td>
+            <td><code>p:not(.special)</code></td>
+            <td>Sab except .special!</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3 class="section-h3">⚖️ CSS Specificity — Priority Ka Pyaar</h3>
+      <div class="info-box">
+        <h4>Specificity Points (High to Low)</h4>
+        <p>🥇 <strong>!important</strong> — Overrides everything (avoid karo!)</p>
+        <p>🥈 <strong>Inline styles</strong> — 1000 points</p>
+        <p>🥉 <strong>ID selector</strong> (#id) — 100 points</p>
+        <p>4️⃣ <strong>Class / Pseudo-class / Attribute</strong> — 10 points</p>
+        <p>5️⃣ <strong>Element / Pseudo-element</strong> — 1 point</p>
+      </div>
+
+      <h3 class="section-h3">📦 CSS Box Model — Har Element Ek Ghar!</h3>
+      <p>HTML ka har element ek box hai — jaise ghar ka structure. Bahar margin, phir border ki deewar, phir andar
+        padding ka garden, aur beech mein asli content!</p>
+      <div class="box-model-viz">
+        <div class="bm-margin">
+          <span class="bm-label">Margin (Bahar ki jagah)</span>
+          <div class="bm-border">
+            <span class="bm-label" style="color:var(--rose-light)">Border (Deewar)</span>
+            <div class="bm-padding">
+              <span class="bm-label" style="color:#7dd87d">Padding (Andar ki jagah)</span>
+              <div class="bm-content">Content<br>💖 "I Love You!"</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="code-romance" data-filename="box-model.css">
+        <pre><span class="fn">.love-box</span> {
+    <span class="cmt">/* Content size */</span>
+    <span class="attr">width</span>: <span class="val">300px</span>;  <span class="attr">height</span>: <span class="val">200px</span>;
+
+    <span class="cmt">/* Padding — Andar ki jagah */</span>
+    <span class="attr">padding</span>: <span class="val">20px</span>;               <span class="cmt">/* All sides */</span>
+    <span class="attr">padding</span>: <span class="val">10px 20px</span>;         <span class="cmt">/* Top/Bottom, Left/Right */</span>
+    <span class="attr">padding</span>: <span class="val">10px 20px 15px 25px</span>; <span class="cmt">/* TRBL (Top Right Bottom Left) */</span>
+
+    <span class="cmt">/* Border — Deewar */</span>
+    <span class="attr">border</span>: <span class="val">2px solid var(--rose)</span>;
+    <span class="attr">border-radius</span>: <span class="val">8px</span>;         <span class="cmt">/* Rounded corners */</span>
+    <span class="attr">outline</span>: <span class="val">2px dashed pink</span>;   <span class="cmt">/* Outside border */</span>
+
+    <span class="cmt">/* Margin — Bahari jagah */</span>
+    <span class="attr">margin</span>: <span class="val">20px</span>;
+    <span class="attr">margin</span>: <span class="val">0 auto</span>;            <span class="cmt">/* Center karo! */</span>
+
+    <span class="cmt">/* box-sizing fix */</span>
+    <span class="attr">box-sizing</span>: <span class="val">border-box</span>;    <span class="cmt">/* Width mein padding include karo */</span>
+}</pre>
+      </div>
+
+      <h3 class="section-h3">💪 Flexbox & Grid — Modern Layout Ka Pyaar</h3>
+      <div class="code-romance" data-filename="flexbox-grid.css">
+        <pre><span class="cmt">/* ═══ FLEXBOX — 1D Layout ═══ */</span>
+<span class="fn">.flex-container</span> {
+    <span class="attr">display</span>: <span class="val">flex</span>;
+    <span class="attr">flex-direction</span>: <span class="val">row</span>;            <span class="cmt">/* row | column */</span>
+    <span class="attr">justify-content</span>: <span class="val">space-between</span>; <span class="cmt">/* horizontal */</span>
+    <span class="attr">align-items</span>: <span class="val">center</span>;           <span class="cmt">/* vertical */</span>
+    <span class="attr">flex-wrap</span>: <span class="val">wrap</span>;               <span class="cmt">/* wrap if overflow */</span>
+    <span class="attr">gap</span>: <span class="val">16px</span>;                      <span class="cmt">/* space between items */</span>
+}
+<span class="fn">.flex-item</span> { <span class="attr">flex</span>: <span class="val">1</span>; }          <span class="cmt">/* Equal share */</span>
+
+<span class="cmt">/* ═══ CSS GRID — 2D Layout ═══ */</span>
+<span class="fn">.grid-container</span> {
+    <span class="attr">display</span>: <span class="val">grid</span>;
+    <span class="attr">grid-template-columns</span>: <span class="val">repeat(3, 1fr)</span>;  <span class="cmt">/* 3 equal cols */</span>
+    <span class="attr">grid-template-rows</span>: <span class="val">auto 200px auto</span>;
+    <span class="attr">grid-template-areas</span>:
+        <span class="str">"header header header"</span>
+        <span class="str">"sidebar main main"</span>
+        <span class="str">"footer footer footer"</span>;
+    <span class="attr">gap</span>: <span class="val">20px</span>;
+}
+<span class="fn">.header</span> { <span class="attr">grid-area</span>: <span class="val">header</span>; }
+<span class="fn">.sidebar</span> { <span class="attr">grid-area</span>: <span class="val">sidebar</span>; }
+<span class="fn">.main</span> { <span class="attr">grid-area</span>: <span class="val">main</span>; }</pre>
+      </div>
+
+      <h3 class="section-h3">📱 Responsive Design — Har Screen Ka Saathi</h3>
+      <div class="code-romance" data-filename="responsive.css">
+        <pre><span class="cmt">/* ═══ Mobile First Approach ═══ */</span>
+<span class="fn">.container</span> {
+    <span class="attr">width</span>: <span class="val">100%</span>; <span class="attr">padding</span>: <span class="val">15px</span>;
+}
+
+<span class="cmt">/* Tablet — 768px+ */</span>
+<span class="kw">@media</span> (<span class="attr">min-width</span>: <span class="val">768px</span>) {
+    <span class="fn">.container</span> { <span class="attr">max-width</span>: <span class="val">750px</span>; <span class="attr">margin</span>: <span class="val">0 auto</span>; }
+    <span class="fn">.grid</span> { <span class="attr">grid-template-columns</span>: <span class="val">repeat(2, 1fr)</span>; }
+}
+
+<span class="cmt">/* Desktop — 1024px+ */</span>
+<span class="kw">@media</span> (<span class="attr">min-width</span>: <span class="val">1024px</span>) {
+    <span class="fn">.container</span> { <span class="attr">max-width</span>: <span class="val">1200px</span>; }
+    <span class="fn">.grid</span> { <span class="attr">grid-template-columns</span>: <span class="val">repeat(3, 1fr)</span>; }
+}
+
+<span class="cmt">/* Dark Mode Support */</span>
+<span class="kw">@media</span> (<span class="attr">prefers-color-scheme</span>: <span class="val">dark</span>) {
+    <span class="fn">body</span> { <span class="attr">background</span>: <span class="val">#1a1a1a</span>; <span class="attr">color</span>: <span class="val">#fff</span>; }
+}
+
+<span class="cmt">/* Print Media */</span>
+<span class="kw">@media</span> <span class="val">print</span> {
+    <span class="fn">.no-print</span> { <span class="attr">display</span>: <span class="val">none</span>; }
+}</pre>
+      </div>
+
+      <h3 class="section-h3">✨ CSS Animations — Pyaar Mein Jaan!</h3>
+      <div class="code-romance" data-filename="animations.css">
+        <pre><span class="cmt">/* Transition — Smooth change */</span>
+<span class="fn">.button</span> {
+    <span class="attr">background</span>: <span class="val">pink</span>;
+    <span class="attr">transition</span>: <span class="val">all 0.3s ease</span>;
+}
+<span class="fn">.button</span>:<span class="kw">hover</span> {
+    <span class="attr">background</span>: <span class="val">red</span>;
+    <span class="attr">transform</span>: <span class="val">translateY(-4px) scale(1.05)</span>;
+    <span class="attr">box-shadow</span>: <span class="val">0 8px 20px rgba(255,0,0,0.3)</span>;
+}
+
+<span class="cmt">/* Keyframe Animation — Complex motion */</span>
+<span class="kw">@keyframes</span> <span class="fn">heartbeat</span> {
+    <span class="num">0%</span>   { <span class="attr">transform</span>: <span class="val">scale(1)</span>; }
+    <span class="num">25%</span>  { <span class="attr">transform</span>: <span class="val">scale(1.15)</span>; }
+    <span class="num">50%</span>  { <span class="attr">transform</span>: <span class="val">scale(1)</span>; }
+    <span class="num">75%</span>  { <span class="attr">transform</span>: <span class="val">scale(1.08)</span>; }
+    <span class="num">100%</span> { <span class="attr">transform</span>: <span class="val">scale(1)</span>; }
+}
+
+<span class="fn">.heart</span> {
+    <span class="attr">animation</span>: <span class="val">heartbeat 1.2s ease infinite</span>;
+}
+
+<span class="cmt">/* CSS Variables — Love Ka System */</span>
+<span class="fn">:root</span> {
+    <span class="attr">--rose</span>: <span class="val">#e8375a</span>;
+    <span class="attr">--gold</span>: <span class="val">#c9974a</span>;
+    <span class="attr">--space</span>: <span class="val">1.5rem</span>;
+}
+<span class="fn">h1</span> { <span class="attr">color</span>: <span class="val">var(--rose)</span>; <span class="attr">margin</span>: <span class="val">var(--space)</span>; }</pre>
+      </div>
+
+      <h3 class="section-h3">🎨 Color Theory — Rangon Ka Pyaar!</h3>
+      <div class="color-row">
+        <div class="swatch">
+          <div class="swatch-color" style="background:#e8375a;"></div>
+          <div class="swatch-info">
+            <span class="swatch-name">#e8375a — Red</span>
+            <p class="swatch-meaning">Love, Passion</p>
+          </div>
+        </div>
+        <div class="swatch">
+          <div class="swatch-color" style="background:#f06080;"></div>
+          <div class="swatch-info">
+            <span class="swatch-name">#f06080 — Pink</span>
+            <p class="swatch-meaning">Romance, Sweet</p>
+          </div>
+        </div>
+        <div class="swatch">
+          <div class="swatch-color" style="background:#4a90d9;"></div>
+          <div class="swatch-info">
+            <span class="swatch-name">#4a90d9 — Blue</span>
+            <p class="swatch-meaning">Trust, Calm</p>
+          </div>
+        </div>
+        <div class="swatch">
+          <div class="swatch-color" style="background:#7a9e7e;"></div>
+          <div class="swatch-info">
+            <span class="swatch-name">#7a9e7e — Green</span>
+            <p class="swatch-meaning">Growth, Nature</p>
+          </div>
+        </div>
+        <div class="swatch">
+          <div class="swatch-color" style="background:#c9974a;"></div>
+          <div class="swatch-info">
+            <span class="swatch-name">#c9974a — Gold</span>
+            <p class="swatch-meaning">Luxury, Warmth</p>
+          </div>
+        </div>
+        <div class="swatch">
+          <div class="swatch-color" style="background:#8b5e72;"></div>
+          <div class="swatch-info">
+            <span class="swatch-name">#8b5e72 — Dusk</span>
+            <p class="swatch-meaning">Mystery, Depth</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-sep"></div>
+
+  <!-- ═══════════════════ CHAPTER 5: JAVASCRIPT ═══════════════════ -->
+  <section id="ch5">
+    <div class="chapter fade-in">
+      <div class="chapter-number">05</div>
+      <div class="chapter-header">
+        <span class="chapter-label">Chapter 5 · Website Mein Jaan</span>
+        <h2 class="chapter-title">JavaScript —<br><em>Dil Ki Dhadkan</em></h2>
+        <p class="chapter-subtitle">HTML = Body. CSS = Clothes. JavaScript = Soul. Website ka brain!</p>
+      </div>
+
+      <div class="triple-grid">
+        <div class="triple-card">
+          <span class="tc-icon">🧱</span>
+          <h4>HTML — Haddiyan</h4>
+          <p>Website ki structure. Bina HTML ke koi cheez nahi dikhegi. Bas ek blank page!</p>
+        </div>
+        <div class="triple-card">
+          <span class="tc-icon">👗</span>
+          <h4>CSS — Kapde</h4>
+          <p>Website ki beauty. Rang, font, layout — sab CSS se. HTML ko sundar banata hai!</p>
+        </div>
+        <div class="triple-card" style="border-top-color:#f0c040;">
+          <span class="tc-icon">🧠</span>
+          <h4>JavaScript — Dimag!</h4>
+          <p>Website mein life dalta hai. Click, scroll, animation, data fetch — sab JavaScript!</p>
+        </div>
+      </div>
+
+      <h3 class="section-h3">📦 Variables aur Data Types</h3>
+      <div class="code-romance" data-filename="variables.js">
+        <pre><span class="cmt">// Variables — Data Rakhne Ke Dabbe</span>
+<span class="kw">var</span>   oldWay  = <span class="str">"purana tarika"</span>;   <span class="cmt">// Function-scoped, avoid!</span>
+<span class="kw">let</span>   myLove  = <span class="str">"JavaScript"</span>;      <span class="cmt">// Block-scoped, can change</span>
+<span class="kw">const</span> MY_NAME = <span class="str">"Raj"</span>;            <span class="cmt">// Block-scoped, cannot change</span>
+
+<span class="cmt">// Primitive Data Types</span>
+<span class="kw">let</span> name     = <span class="str">"Simran"</span>;         <span class="cmt">// String</span>
+<span class="kw">let</span> age      = <span class="num">25</span>;              <span class="cmt">// Number (int + float same!)</span>
+<span class="kw">let</span> temp     = <span class="num">36.6</span>;           <span class="cmt">// Number (decimal)</span>
+<span class="kw">let</span> isLoved  = <span class="kw">true</span>;            <span class="cmt">// Boolean</span>
+<span class="kw">let</span> nothing  = <span class="kw">null</span>;            <span class="cmt">// Null — intentionally empty</span>
+<span class="kw">let</span> unknown;                      <span class="cmt">// Undefined — not assigned</span>
+<span class="kw">let</span> unique   = <span class="fn">Symbol</span>(<span class="str">"id"</span>);   <span class="cmt">// Symbol — unique identifier</span>
+<span class="kw">let</span> bigNum   = <span class="num">9007199254740991n</span>;<span class="cmt">// BigInt — huge numbers</span>
+
+<span class="cmt">// Reference Types</span>
+<span class="kw">let</span> person = { name: <span class="str">"Raj"</span>, age: <span class="num">25</span> }; <span class="cmt">// Object</span>
+<span class="kw">let</span> loves  = [<span class="str">"HTML"</span>, <span class="str">"CSS"</span>, <span class="str">"JS"</span>];   <span class="cmt">// Array</span>
+<span class="kw">let</span> greet  = () => <span class="str">"Hello!"</span>;            <span class="cmt">// Function</span>
+
+<span class="cmt">// Template Literals</span>
+<span class="kw">let</span> msg = <span class="str">`${name} loves JS ${age * 4}% more each year!`</span>;</pre>
+      </div>
+
+      <h3 class="section-h3">🔀 Operators — Pyaar Ka Math!</h3>
+      <div class="code-romance" data-filename="operators.js">
+        <pre><span class="cmt">// Arithmetic</span>
+<span class="kw">let</span> a = <span class="num">10</span>, b = <span class="num">3</span>;
+a + b   <span class="cmt">// 13 — Addition</span>
+a - b   <span class="cmt">// 7  — Subtraction</span>
+a * b   <span class="cmt">// 30 — Multiplication</span>
+a / b   <span class="cmt">// 3.33 — Division</span>
+a % b   <span class="cmt">// 1  — Modulus (remainder)</span>
+a ** b  <span class="cmt">// 1000 — Exponentiation</span>
+a++     <span class="cmt">// Increment a by 1</span>
+
+<span class="cmt">// Comparison</span>
+a == <span class="str">"10"</span>  <span class="cmt">// true  — Loose equal (type coercion!)</span>
+a === <span class="str">"10"</span> <span class="cmt">// false — Strict equal (use this!)</span>
+a !== b   <span class="cmt">// true  — Strict not equal</span>
+
+<span class="cmt">// Logical</span>
+<span class="kw">true</span> && <span class="kw">false</span>  <span class="cmt">// false — AND</span>
+<span class="kw">true</span> || <span class="kw">false</span>  <span class="cmt">// true  — OR</span>
+!<span class="kw">true</span>           <span class="cmt">// false — NOT</span>
+
+<span class="cmt">// Ternary — One-line if-else</span>
+<span class="kw">let</span> status = (a > b) ? <span class="str">"Winner!"</span> : <span class="str">"Try again!"</span>;
+
+<span class="cmt">// Nullish Coalescing (ES2020)</span>
+<span class="kw">let</span> user = <span class="kw">null</span>;
+<span class="kw">let</span> name = user ?? <span class="str">"Guest"</span>;  <span class="cmt">// "Guest" (if null/undefined)</span>
+
+<span class="cmt">// Optional Chaining (ES2020)</span>
+<span class="kw">let</span> city = user?.address?.city; <span class="cmt">// undefined (no error!)</span></pre>
+      </div>
+
+      <h3 class="section-h3">🔀 Control Flow — Story Ke Modd!</h3>
+      <div class="code-romance" data-filename="control-flow.js">
+        <pre><span class="cmt">// if-else</span>
+<span class="kw">let</span> love = <span class="num">85</span>;
+<span class="kw">if</span> (love >= <span class="num">90</span>) {
+    console.<span class="fn">log</span>(<span class="str">"💖 Perfect! Shaadi pakki!"</span>);
+} <span class="kw">else if</span> (love >= <span class="num">70</span>) {
+    console.<span class="fn">log</span>(<span class="str">"💕 Great! Thoda aur!"</span>);
+} <span class="kw">else</span> {
+    console.<span class="fn">log</span>(<span class="str">"😅 Kaam baaki hai..."</span>);
+}
+
+<span class="cmt">// Switch</span>
+<span class="kw">switch</span>(love) {
+    <span class="kw">case</span> <span class="num">100</span>: console.<span class="fn">log</span>(<span class="str">"Pure love!"</span>); <span class="kw">break</span>;
+    <span class="kw">case</span> <span class="num">85</span>: console.<span class="fn">log</span>(<span class="str">"Almost there!"</span>); <span class="kw">break</span>;
+    <span class="kw">default</span>: console.<span class="fn">log</span>(<span class="str">"Keep trying!"</span>);
+}
+
+<span class="cmt">// for loop</span>
+<span class="kw">for</span>(<span class="kw">let</span> i = <span class="num">1</span>; i <= <span class="num">5</span>; i++) {
+    console.<span class="fn">log</span>(i + <span class="str">". I love JavaScript!"</span>);
+}
+
+<span class="cmt">// while</span>
+<span class="kw">let</span> count = <span class="num">0</span>;
+<span class="kw">while</span>(count < <span class="num">3</span>) { count++; }
+
+<span class="cmt">// for...of (arrays)</span>
+<span class="kw">let</span> langs = [<span class="str">"HTML"</span>, <span class="str">"CSS"</span>, <span class="str">"JS"</span>];
+<span class="kw">for</span>(<span class="kw">let</span> lang <span class="kw">of</span> langs) {
+    console.<span class="fn">log</span>(<span class="str">`I love ${lang}!`</span>);
+}
+
+<span class="cmt">// for...in (objects)</span>
+<span class="kw">let</span> person = { name: <span class="str">"Raj"</span>, age: <span class="num">25</span> };
+<span class="kw">for</span>(<span class="kw">let</span> key <span class="kw">in</span> person) {
+    console.<span class="fn">log</span>(key + <span class="str">": "</span> + person[key]);
+}</pre>
+      </div>
+
+      <h3 class="section-h3">🎪 Functions — Recipe Ka Pyaar!</h3>
+      <div class="code-romance" data-filename="functions.js">
+        <pre><span class="cmt">// Function Declaration — Hoisted!</span>
+<span class="kw">function</span> <span class="fn">sayLove</span>(name, times = <span class="num">1</span>) {
+    <span class="kw">return</span> <span class="str">`I love ${name}! `</span>.<span class="fn">repeat</span>(times);
+}
+
+<span class="cmt">// Function Expression</span>
+<span class="kw">const</span> <span class="fn">express</span> = <span class="kw">function</span>(name) { <span class="kw">return</span> <span class="str">`I love ${name}`</span>; };
+
+<span class="cmt">// Arrow Function — Modern!</span>
+<span class="kw">const</span> <span class="fn">love</span> = (name) => <span class="str">`I love ${name}!`</span>;
+<span class="kw">const</span> <span class="fn">double</span> = n => n * <span class="num">2</span>;
+
+<span class="cmt">// Rest Parameters — Sab le lo!</span>
+<span class="kw">function</span> <span class="fn">sumAll</span>(...numbers) {
+    <span class="kw">return</span> numbers.<span class="fn">reduce</span>((total, n) => total + n, <span class="num">0</span>);
+}
+
+<span class="cmt">// Higher-Order Functions — Functions returning functions</span>
+<span class="kw">const</span> <span class="fn">multiplier</span> = (factor) => (num) => num * factor;
+<span class="kw">const</span> <span class="fn">triple</span> = <span class="fn">multiplier</span>(<span class="num">3</span>);
+console.<span class="fn">log</span>(<span class="fn">triple</span>(<span class="num">5</span>)); <span class="cmt">// 15</span>
+
+<span class="cmt">// IIFE — Immediately Invoked</span>
+(<span class="kw">function</span>() { console.<span class="fn">log</span>(<span class="str">"Runs immediately!"</span>); })();</pre>
+      </div>
+
+      <h3 class="section-h3">📐 Arrays — Advanced Methods</h3>
+      <div class="code-romance" data-filename="array-methods.js">
+        <pre><span class="kw">let</span> nums = [<span class="num">1</span>, <span class="num">2</span>, <span class="num">3</span>, <span class="num">4</span>, <span class="num">5</span>];
+
+<span class="cmt">// map — Transform each element</span>
+<span class="kw">let</span> doubled = nums.<span class="fn">map</span>(n => n * <span class="num">2</span>);  <span class="cmt">// [2,4,6,8,10]</span>
+
+<span class="cmt">// filter — Keep matching elements</span>
+<span class="kw">let</span> evens = nums.<span class="fn">filter</span>(n => n % <span class="num">2</span> === <span class="num">0</span>); <span class="cmt">// [2,4]</span>
+
+<span class="cmt">// reduce — Combine to single value</span>
+<span class="kw">let</span> sum = nums.<span class="fn">reduce</span>((acc, n) => acc + n, <span class="num">0</span>); <span class="cmt">// 15</span>
+
+<span class="cmt">// find — First match</span>
+<span class="kw">let</span> big = nums.<span class="fn">find</span>(n => n > <span class="num">3</span>);  <span class="cmt">// 4</span>
+
+<span class="cmt">// some / every</span>
+nums.<span class="fn">some</span>(n => n > <span class="num">4</span>);   <span class="cmt">// true (any match?)</span>
+nums.<span class="fn">every</span>(n => n > <span class="num">0</span>);  <span class="cmt">// true (all match?)</span>
+
+<span class="cmt">// flat / flatMap</span>
+[<span class="num">1</span>, [<span class="num">2</span>, [<span class="num">3</span>]]].<span class="fn">flat</span>(<span class="kw">Infinity</span>); <span class="cmt">// [1,2,3]</span>
+
+<span class="cmt">// sort</span>
+[<span class="num">3</span>,<span class="num">1</span>,<span class="num">2</span>].<span class="fn">sort</span>((a, b) => a - b);   <span class="cmt">// [1,2,3] ascending</span></pre>
+      </div>
+
+      <h3 class="section-h3">🌳 DOM — HTML Ko Control Karo!</h3>
+      <div class="code-romance" data-filename="dom-magic.js">
+        <pre><span class="cmt">// Selecting Elements</span>
+<span class="kw">let</span> el  = document.<span class="fn">getElementById</span>(<span class="str">"love"</span>);
+<span class="kw">let</span> el2 = document.<span class="fn">querySelector</span>(<span class="str">".story"</span>);       <span class="cmt">// First match</span>
+<span class="kw">let</span> all = document.<span class="fn">querySelectorAll</span>(<span class="str">"p.story"</span>);   <span class="cmt">// All matches</span>
+
+<span class="cmt">// Content</span>
+el.innerHTML   = <span class="str">"&lt;strong&gt;I love HTML!&lt;/strong&gt;"</span>;  <span class="cmt">// HTML parsed</span>
+el.textContent = <span class="str">"I love HTML!"</span>;                  <span class="cmt">// Plain text, safer</span>
+
+<span class="cmt">// Attributes</span>
+el.<span class="fn">setAttribute</span>(<span class="str">"class"</span>, <span class="str">"hero"</span>);
+el.<span class="fn">getAttribute</span>(<span class="str">"id"</span>);
+el.<span class="fn">removeAttribute</span>(<span class="str">"hidden"</span>);
+
+<span class="cmt">// CSS</span>
+el.style.color = <span class="str">"red"</span>;
+el.classList.<span class="fn">add</span>(<span class="str">"active"</span>);
+el.classList.<span class="fn">remove</span>(<span class="str">"old"</span>);
+el.classList.<span class="fn">toggle</span>(<span class="str">"visible"</span>);
+
+<span class="cmt">// Create and add elements</span>
+<span class="kw">let</span> newEl = document.<span class="fn">createElement</span>(<span class="str">"p"</span>);
+newEl.textContent = <span class="str">"Dynamic content! 💖"</span>;
+document.body.<span class="fn">appendChild</span>(newEl);
+el.<span class="fn">insertAdjacentHTML</span>(<span class="str">"beforeend"</span>, <span class="str">"&lt;span&gt;Add!&lt;/span&gt;"</span>);
+
+<span class="cmt">// Event Listeners</span>
+el.<span class="fn">addEventListener</span>(<span class="str">"click"</span>, (e) => {
+    e.<span class="fn">preventDefault</span>();   <span class="cmt">// Default action rok do</span>
+    e.<span class="fn">stopPropagation</span>();  <span class="cmt">// Bubble rok do</span>
+    console.<span class="fn">log</span>(<span class="str">"Clicked!"</span>, e.target);
+});</pre>
+      </div>
+    </div>
+  </section>
+
+  <div class="section-sep"></div>
+
+  <!-- ═══════════════════ CHAPTER 6: ES6+ ═══════════════════ -->
+  <div class="dark-section" id="ch6">
+    <div class="chapter fade-in">
+      <div class="chapter-number" style="-webkit-text-stroke-color:rgba(255,255,255,0.05);">06</div>
+      <div class="chapter-header">
+        <span class="chapter-label">Chapter 6 · JavaScript Ka Naya Roop</span>
+        <h2 class="chapter-title">ES6+ Features —<br><em>Modern Pyaar</em></h2>
+        <p class="chapter-subtitle">Promises, Async/Await, Fetch — yeh hai future ka tarika!</p>
+      </div>
+
+      <div class="story-card" data-icon="🤝">
+        <h3>Destructuring & Spread — Seedha Le Lo!</h3>
+        <div class="code-romance" data-filename="destructuring.js" style="margin-top:1rem">
+          <pre><span class="cmt">// Object Destructuring</span>
+<span class="kw">let</span> person = { name: <span class="str">"Raj"</span>, age: <span class="num">25</span>, city: <span class="str">"Pokhara"</span> };
+<span class="kw">let</span> { name, age, city = <span class="str">"KTM"</span> } = person; <span class="cmt">// Default city</span>
+<span class="kw">let</span> { name: myName } = person; <span class="cmt">// Rename!</span>
+
+<span class="cmt">// Array Destructuring</span>
+<span class="kw">let</span> [first, , third] = [<span class="str">"HTML"</span>, <span class="str">"CSS"</span>, <span class="str">"JS"</span>]; <span class="cmt">// Skip CSS!</span>
+
+<span class="cmt">// Nested Destructuring</span>
+<span class="kw">let</span> { address: { street } } = { address: { street: <span class="str">"Love Lane"</span> }};
+
+<span class="cmt">// Spread — Phailao Pyaar!</span>
+<span class="kw">let</span> arr1 = [<span class="num">1</span>,<span class="num">2</span>,<span class="num">3</span>], arr2 = [<span class="num">4</span>,<span class="num">5</span>,<span class="num">6</span>];
+<span class="kw">let</span> all = [...arr1, ...arr2];       <span class="cmt">// [1,2,3,4,5,6]</span>
+
+<span class="kw">let</span> obj1 = { a:<span class="num">1</span> }, obj2 = { b:<span class="num">2</span> };
+<span class="kw">let</span> merged = {...obj1, ...obj2};    <span class="cmt">// {a:1, b:2}</span>
+
+<span class="cmt">// Cloning (shallow)</span>
+<span class="kw">let</span> copy = [...arr1];
+<span class="kw">let</span> objCopy = {...person};</pre>
+        </div>
+      </div>
+
+      <div class="story-card" data-icon="🤝">
+        <h3>Promises — Vada Karo, Nibhao!</h3>
+        <p>Promise jaise relationship mein vada — "Main future mein result dunga. Trust me!" Teen states hain:
+          <strong>Pending</strong> (wait), <strong>Fulfilled</strong> (success), <strong>Rejected</strong> (failure).
+        </p>
+        <div class="code-romance" data-filename="promise.js" style="margin-top:1rem">
+          <pre><span class="cmt">// Promise create karo</span>
+<span class="kw">let</span> lovePromise = <span class="kw">new</span> <span class="fn">Promise</span>((resolve, reject) => {
+    <span class="kw">let</span> success = <span class="kw">true</span>;
+    <span class="kw">if</span>(success) <span class="fn">resolve</span>(<span class="str">"💖 I love you!"</span>);
+    <span class="kw">else</span> <span class="fn">reject</span>(<span class="str">"💔 Sorry..."</span>);
+});
+
+<span class="cmt">// Use karo</span>
+lovePromise
+    .<span class="fn">then</span>(msg => console.<span class="fn">log</span>(msg))
+    .<span class="fn">catch</span>(err => console.<span class="fn">log</span>(err))
+    .<span class="fn">finally</span>(() => console.<span class="fn">log</span>(<span class="str">"Done!"</span>));
+
+<span class="cmt">// Promise.all — Sab ka wait karo</span>
+<span class="fn">Promise</span>.<span class="fn">all</span>([promise1, promise2, promise3])
+    .<span class="fn">then</span>(([r1, r2, r3]) => console.<span class="fn">log</span>(r1, r2, r3));
+
+<span class="cmt">// Promise.race — Pehla jo aaye</span>
+<span class="fn">Promise</span>.<span class="fn">race</span>([slow, fast]).<span class="fn">then</span>(result => console.<span class="fn">log</span>(result));</pre>
+        </div>
+      </div>
+
+      <div class="story-card" data-icon="⏳">
+        <h3>Async / Await — Sabar Raho, Pyaar Milega!</h3>
+        <p>Jaise partner ke aane ka wait karna — bina background mein rote raho! Non-blocking love! Internally Promises
+          hi use hote hain, bas syntax cleaner hai.</p>
+        <div class="code-romance" data-filename="async-await.js" style="margin-top:1rem">
+          <pre><span class="kw">async function</span> <span class="fn">getLoveStory</span>() {
+    <span class="kw">try</span> {
+        <span class="kw">let</span> response = <span class="kw">await</span> <span class="fn">fetch</span>(<span class="str">"https://api.love.com/story"</span>);
+        <span class="kw">if</span>(!response.ok) <span class="kw">throw new</span> <span class="fn">Error</span>(<span class="str">"HTTP Error!"</span>);
+        <span class="kw">let</span> data = <span class="kw">await</span> response.<span class="fn">json</span>();
+        console.<span class="fn">log</span>(<span class="str">"Story mili! 💖"</span>, data);
+        <span class="kw">return</span> data;
+    } <span class="kw">catch</span>(error) {
+        console.<span class="fn">log</span>(<span class="str">"Error: "</span> + error.message);
+    } <span class="kw">finally</span> {
+        console.<span class="fn">log</span>(<span class="str">"Request complete!"</span>);
+    }
+}
+
+<span class="cmt">// Parallel async calls</span>
+<span class="kw">async function</span> <span class="fn">getAll</span>() {
+    <span class="kw">const</span> [users, posts] = <span class="kw">await</span> <span class="fn">Promise</span>.<span class="fn">all</span>([
+        <span class="fn">fetch</span>(<span class="str">"/users"</span>).<span class="fn">then</span>(r => r.<span class="fn">json</span>()),
+        <span class="fn">fetch</span>(<span class="str">"/posts"</span>).<span class="fn">then</span>(r => r.<span class="fn">json</span>()),
+    ]);
+}</pre>
+        </div>
+      </div>
+
+      <div class="story-card" data-icon="📡">
+        <h3>Fetch API — Network Requests Ka Pyaar</h3>
+        <div class="code-romance" data-filename="fetch.js" style="margin-top:1rem">
+          <pre><span class="cmt">// GET Request</span>
+<span class="kw">const</span> data = <span class="kw">await</span> <span class="fn">fetch</span>(<span class="str">"https://api.example.com/stories"</span>)
+    .<span class="fn">then</span>(res => res.<span class="fn">json</span>());
+
+<span class="cmt">// POST Request — Data bhejna</span>
+<span class="kw">await</span> <span class="fn">fetch</span>(<span class="str">"https://api.example.com/love"</span>, {
+    method: <span class="str">"POST"</span>,
+    headers: { <span class="str">"Content-Type"</span>: <span class="str">"application/json"</span> },
+    body: <span class="fn">JSON.stringify</span>({ name: <span class="str">"Raj"</span>, love: <span class="num">100</span> })
+});
+
+<span class="cmt">// Fetch with timeout</span>
+<span class="kw">const</span> controller = <span class="kw">new</span> <span class="fn">AbortController</span>();
+<span class="fn">setTimeout</span>(() => controller.<span class="fn">abort</span>(), <span class="num">5000</span>);
+<span class="fn">fetch</span>(url, { signal: controller.signal });
+
+<span class="cmt">// Local Storage — Browser ka dil!</span>
+localStorage.<span class="fn">setItem</span>(<span class="str">"love"</span>, JSON.<span class="fn">stringify</span>(data));
+<span class="kw">const</span> saved = JSON.<span class="fn">parse</span>(localStorage.<span class="fn">getItem</span>(<span class="str">"love"</span>));
+localStorage.<span class="fn">removeItem</span>(<span class="str">"love"</span>);</pre>
+        </div>
+      </div>
+
+      <div class="story-card" data-icon="🏫">
+        <h3>Classes — Object-Oriented Pyaar!</h3>
+        <div class="code-romance" data-filename="classes.js" style="margin-top:1rem">
+          <pre><span class="kw">class</span> <span class="fn">LoveStory</span> {
+    <span class="cmt">// Constructor — Jab object banta hai</span>
+    <span class="fn">constructor</span>(hero, heroine) {
+        <span class="kw">this</span>.hero = hero;
+        <span class="kw">this</span>.heroine = heroine;
+        <span class="kw">this</span>.#secret = <span class="str">"Private!"</span>; <span class="cmt">// Private field (#)</span>
+    }
+
+    <span class="cmt">// Method</span>
+    <span class="fn">tell</span>() {
+        <span class="kw">return</span> <span class="str">`${this.hero} ❤️ ${this.heroine}`</span>;
+    }
+
+    <span class="cmt">// Static method — Object nahi chahiye</span>
+    <span class="kw">static</span> <span class="fn">greet</span>() { <span class="kw">return</span> <span class="str">"Welcome to love!"</span>; }
+
+    <span class="cmt">// Getter / Setter</span>
+    <span class="kw">get</span> <span class="fn">title</span>() { <span class="kw">return</span> <span class="str">`Story of ${this.hero}`</span>; }
+    <span class="kw">set</span> <span class="fn">hero</span>(name) { <span class="kw">this</span>._hero = name.<span class="fn">trim</span>(); }
+}
+
+<span class="cmt">// Inheritance — Extend karo!</span>
+<span class="kw">class</span> <span class="fn">EpicLoveStory</span> <span class="kw">extends</span> <span class="fn">LoveStory</span> {
+    <span class="fn">constructor</span>(hero, heroine, setting) {
+        <span class="kw">super</span>(hero, heroine);
+        <span class="kw">this</span>.setting = setting;
+    }
+}</pre>
+        </div>
+      </div>
+
+      <div class="story-card" data-icon="🚨">
+        <h3>Error Handling — Galatiyon Se Pyaar!</h3>
+        <div class="code-romance" data-filename="error-handling.js" style="margin-top:1rem">
+          <pre><span class="kw">try</span> {
+    <span class="kw">let</span> love = <span class="kw">undefined</span>;
+    love.<span class="fn">toUpperCase</span>(); <span class="cmt">// TypeError!</span>
+} <span class="kw">catch</span>(error) {
+    console.<span class="fn">log</span>(error.name);    <span class="cmt">// "TypeError"</span>
+    console.<span class="fn">log</span>(error.message); <span class="cmt">// Full message</span>
+    console.<span class="fn">log</span>(error.stack);   <span class="cmt">// Where it happened</span>
+} <span class="kw">finally</span> {
+    console.<span class="fn">log</span>(<span class="str">"Always runs!"</span>);
+}
+
+<span class="cmt">// Custom Error Classes</span>
+<span class="kw">class</span> <span class="fn">LoveError</span> <span class="kw">extends</span> <span class="fn">Error</span> {
+    <span class="fn">constructor</span>(message, code) {
+        <span class="kw">super</span>(message);
+        <span class="kw">this</span>.name = <span class="str">"LoveError"</span>;
+        <span class="kw">this</span>.code = code;
+    }
+}
+<span class="kw">throw new</span> <span class="fn">LoveError</span>(<span class="str">"Not enough love!"</span>, <span class="num">404</span>);</pre>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-sep"></div>
+
+  <!-- ═══════════════════ CHAPTER 7: FRAMEWORKS ═══════════════════ -->
+  <section id="ch7">
+    <div class="chapter fade-in">
+      <div class="chapter-number">07</div>
+      <div class="chapter-header">
+        <span class="chapter-label">Chapter 7 · Ready-Made Ghar!</span>
+        <h2 class="chapter-title">Frameworks —<br><em>Smart Ka Pyaar</em></h2>
+        <p class="chapter-subtitle">jQuery se React tak, Next.js se Svelte tak — har ek ka apna andaaz!</p>
+      </div>
+
+      <p>Frameworks jaise ready-made house — foundation already set hai, aap bas interior design karo! Vanilla JS se
+        bahut aasaan hota hai framework ka use karna. Code reuse, testing, aur team collaboration bhi aasaan hoti hai.
+      </p>
+
+      <div class="love-quote">
+        <p>Without jQuery: <code>document.getElementById("love").innerHTML = "Hi!"</code><br>
+          With jQuery: <code>$("#love").html("Hi!")</code></p>
+        <cite>— The Magic of Abstraction</cite>
+      </div>
+
+      <div class="framework-grid">
+        <div class="fw-card jquery fade-in">
+          <span class="fw-icon">🔵</span>
+          <h4>jQuery</h4>
+          <p class="fw-tagline">"Write less, do more!"</p>
+          <ul class="fw-features">
+            <li>DOM manipulation easy</li>
+            <li>AJAX calls simple</li>
+            <li>Animations built-in</li>
+            <li>Cross-browser help</li>
+            <li>75% of all websites use it</li>
+          </ul>
+        </div>
+        <div class="fw-card react fade-in">
+          <span class="fw-icon">⚛️</span>
+          <h4>React.js</h4>
+          <p class="fw-tagline">Facebook ka baccha!</p>
+          <ul class="fw-features">
+            <li>Component-based ❤️</li>
+            <li>Virtual DOM magic</li>
+            <li>Hooks: useState, useEffect</li>
+            <li>Huge ecosystem</li>
+            <li>React Native for mobile!</li>
+          </ul>
+        </div>
+        <div class="fw-card angular fade-in">
+          <span class="fw-icon">🔴</span>
+          <h4>Angular</h4>
+          <p class="fw-tagline">Google ka enterprise love!</p>
+          <ul class="fw-features">
+            <li>Full framework</li>
+            <li>TypeScript based</li>
+            <li>Two-way binding</li>
+            <li>Dependency injection</li>
+            <li>Enterprise-grade</li>
+          </ul>
+        </div>
+        <div class="fw-card vue fade-in">
+          <span class="fw-icon">💚</span>
+          <h4>Vue.js</h4>
+          <p class="fw-tagline">Progressive aur sweet!</p>
+          <ul class="fw-features">
+            <li>Easy to learn 😊</li>
+            <li>Two-way binding</li>
+            <li>Composition API (v3)</li>
+            <li>Great documentation</li>
+            <li>Small bundle size</li>
+          </ul>
+        </div>
+        <div class="fw-card svelte fade-in">
+          <span class="fw-icon">🧡</span>
+          <h4>Svelte</h4>
+          <p class="fw-tagline">No Virtual DOM — fastest!</p>
+          <ul class="fw-features">
+            <li>Compile-time magic</li>
+            <li>No runtime overhead</li>
+            <li>Tiny bundle size</li>
+            <li>Built-in animations</li>
+            <li>Simple, clean syntax</li>
+          </ul>
+        </div>
+        <div class="fw-card next fade-in">
+          <span class="fw-icon">▲</span>
+          <h4>Next.js</h4>
+          <p class="fw-tagline">React ka baap!</p>
+          <ul class="fw-features">
+            <li>Server-side rendering</li>
+            <li>Static site generation</li>
+            <li>File-based routing</li>
+            <li>API routes built-in</li>
+            <li>Production ready!</li>
+          </ul>
+        </div>
+      </div>
+
+      <h3 class="section-h3">⚛️ React Ka Example — Components Ka Pyaar</h3>
+      <div class="code-romance" data-filename="App.jsx">
+        <pre><span class="kw">import</span> { useState, useEffect } <span class="kw">from</span> <span class="str">"react"</span>;
+
+<span class="cmt">// Functional Component</span>
+<span class="kw">function</span> <span class="fn">LoveCounter</span>() {
+    <span class="cmt">// useState — Local state</span>
+    <span class="kw">const</span> [count, setCount] = <span class="fn">useState</span>(<span class="num">0</span>);
+    <span class="kw">const</span> [name, setName] = <span class="fn">useState</span>(<span class="str">"JavaScript"</span>);
+
+    <span class="cmt">// useEffect — Side effects (API calls, etc.)</span>
+    <span class="fn">useEffect</span>(() => {
+        document.title = <span class="str">`Love: ${count}%`</span>;
+    }, [count]); <span class="cmt">// Run when count changes</span>
+
+    <span class="kw">return</span> (
+        <span class="tag">&lt;div</span> <span class="attr">className=</span><span class="str">"love-counter"</span><span class="tag">&gt;</span>
+            <span class="tag">&lt;h1&gt;</span>I love {name} {count}%!<span class="tag">&lt;/h1&gt;</span>
+            <span class="tag">&lt;button</span> <span class="attr">onClick=</span>{() => <span class="fn">setCount</span>(count + <span class="num">10</span>)}<span class="tag">&gt;</span>
+                Add Love 💖
+            <span class="tag">&lt;/button&gt;</span>
+        <span class="tag">&lt;/div&gt;</span>
+    );
+}
+
+<span class="kw">export default</span> <span class="fn">LoveCounter</span>;</pre>
+      </div>
+
+      <h3 class="section-h3">🤔 Kaun Sa Choose Karo?</h3>
+      <table class="love-table">
+        <thead>
+          <tr>
+            <th>Project Type</th>
+            <th>Best Choice</th>
+            <th>Reason</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Small site, DOM manipulation</td>
+            <td>Vanilla JS / jQuery</td>
+            <td>Simple, no overhead</td>
+          </tr>
+          <tr>
+            <td>Medium web app</td>
+            <td>React ya Vue</td>
+            <td>Flexible, popular</td>
+          </tr>
+          <tr>
+            <td>Large enterprise app</td>
+            <td>Angular ya React</td>
+            <td>Complete solutions</td>
+          </tr>
+          <tr>
+            <td>Performance-critical</td>
+            <td>Svelte</td>
+            <td>No runtime overhead!</td>
+          </tr>
+          <tr>
+            <td>SEO-critical app</td>
+            <td>Next.js / Nuxt</td>
+            <td>SSR + SSG support</td>
+          </tr>
+          <tr>
+            <td>Mobile app</td>
+            <td>React Native / Ionic</td>
+            <td>Ek code, do platforms!</td>
+          </tr>
+          <tr>
+            <td>Sirf seekhna hai?</td>
+            <td>Vue → React → Next</td>
+            <td>Vue easy, React popular!</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3 class="section-h3">📦 Package Managers — Tools Ka Pyaar</h3>
+      <div class="code-romance" data-filename="terminal.sh">
+        <pre><span class="cmt"># npm — Node Package Manager</span>
+<span class="fn">npm</span> <span class="kw">init</span>                      <span class="cmt"># New project</span>
+<span class="fn">npm</span> <span class="kw">install</span> react react-dom  <span class="cmt"># Install packages</span>
+<span class="fn">npm</span> <span class="kw">install</span> -D vite           <span class="cmt"># Dev dependency</span>
+<span class="fn">npm</span> <span class="kw">run</span> dev                   <span class="cmt"># Run script</span>
+<span class="fn">npm</span> <span class="kw">build</span>                     <span class="cmt"># Build for production</span>
+
+<span class="cmt"># Yarn — Facebook ka alternative</span>
+<span class="fn">yarn</span> <span class="kw">add</span> react
+<span class="fn">yarn</span> <span class="kw">dev</span>
+
+<span class="cmt"># pnpm — Fast & efficient</span>
+<span class="fn">pnpm</span> <span class="kw">install</span>
+<span class="fn">pnpm</span> <span class="kw">dev</span>
+
+<span class="cmt"># package.json — Project Ka Biodata</span>
+{
+  <span class="str">"name"</span>: <span class="str">"love-story"</span>,
+  <span class="str">"version"</span>: <span class="str">"1.0.0"</span>,
+  <span class="str">"scripts"</span>: {
+    <span class="str">"dev"</span>: <span class="str">"vite"</span>,
+    <span class="str">"build"</span>: <span class="str">"vite build"</span>
+  },
+  <span class="str">"dependencies"</span>: { <span class="str">"react"</span>: <span class="str">"^18.0.0"</span> }
+}</pre>
+      </div>
+    </div>
+  </section>
+
+  <div class="section-sep"></div>
+
+  <!-- ═══════════════════ CHAPTER 8: UI/UX ═══════════════════ -->
+  <div class="dark-section" id="ch8">
+    <div class="chapter fade-in">
+      <div class="chapter-number" style="-webkit-text-stroke-color:rgba(255,255,255,0.05);">08</div>
+      <div class="chapter-header">
+        <span class="chapter-label">Chapter 8 · Beautiful Experience</span>
+        <h2 class="chapter-title">UI / UX Design —<br><em>Feeling Ka Funda</em></h2>
+        <p class="chapter-subtitle">UI = Kaisa dikhta hai. UX = Kaisa feel hota hai. Dono ka pyaar ek saath!</p>
+      </div>
+
+      <div class="dual-grid">
+        <div class="dual-card">
+          <span class="card-icon">🎨</span>
+          <h4>UI — User Interface</h4>
+          <p>Colors, fonts, buttons, layout — website ka makeup. Kaisa dikhta hai website! Visual design — har pixel
+            matter karta hai.</p>
+        </div>
+        <div class="dual-card">
+          <span class="card-icon">💫</span>
+          <h4>UX — User Experience</h4>
+          <p>Navigation, flow, ease-of-use — website use karne ka feeling. Research, wireframing, testing — user ki
+            journey!</p>
+        </div>
+      </div>
+
+      <h3 class="section-h3">📐 Wireframing — Blueprint Ka Pyaar</h3>
+      <div class="triple-grid">
+        <div class="triple-card">
+          <span class="tc-icon">✏️</span>
+          <h4>Low-Fidelity</h4>
+          <p>Rough sketches on paper ya whiteboard. Quick ideas, no details. Fast to make, easy to change!</p>
+        </div>
+        <div class="triple-card">
+          <span class="tc-icon">🖥️</span>
+          <h4>Mid-Fidelity</h4>
+          <p>Digital wireframes with basic layout, boxes, text placeholders. Tools: Figma, Balsamiq, XD.</p>
+        </div>
+        <div class="triple-card">
+          <span class="tc-icon">🎭</span>
+          <h4>High-Fidelity</h4>
+          <p>Almost final design! Real colors, fonts, images. Interactive prototypes. User testing ready!</p>
+        </div>
+      </div>
+
+      <h3 class="section-h3">✨ 10 Principles of Great UI Design</h3>
+      <div class="design-principle fade-in">
+        <div class="dp-num">1</div>
+        <div class="dp-content">
+          <h4>Clarity — Sab Kuch Clear Ho</h4>
+          <p>User ko guess nahi karna chahiye ki kya click karna hai. Jaise clear instructions — bina confusion ke
+            pyaar!</p>
+        </div>
+      </div>
+      <div class="design-principle fade-in">
+        <div class="dp-num">2</div>
+        <div class="dp-content">
+          <h4>Consistency — Ek Jaisa Style</h4>
+          <p>Har page same fonts, colors, buttons. Jaise ek stable relationship — no surprises! Design system banao.</p>
+        </div>
+      </div>
+      <div class="design-principle fade-in">
+        <div class="dp-num">3</div>
+        <div class="dp-content">
+          <h4>Feedback — Response Do!</h4>
+          <p>Button click karne par loading, success, ya error dikhna chahiye. Jaise reply aana zaruri hai! Toast
+            notifications, spinners.</p>
+        </div>
+      </div>
+      <div class="design-principle fade-in">
+        <div class="dp-num">4</div>
+        <div class="dp-content">
+          <h4>Simplicity — Kam Mein Zyada</h4>
+          <p>Simple website jaldi samajh mein aati hai. Hick's Law: Zyada options = Slow decisions. Jaise seedha "I love
+            you" — no drama!</p>
+        </div>
+      </div>
+      <div class="design-principle fade-in">
+        <div class="dp-num">5</div>
+        <div class="dp-content">
+          <h4>Accessibility — Sabke Liye Pyaar!</h4>
+          <p>Website blind, deaf, elderly — sabke liye use honi chahiye. WCAG guidelines follow karo. Alt text, keyboard
+            nav, contrast ratios!</p>
+        </div>
+      </div>
+      <div class="design-principle fade-in">
+        <div class="dp-num">6</div>
+        <div class="dp-content">
+          <h4>Visual Hierarchy — Important Pehle!</h4>
+          <p>Size, color, weight se importance dikhao. F-pattern aur Z-pattern mein user aankh chalata hai — usse
+            samjho!</p>
+        </div>
+      </div>
+      <div class="design-principle fade-in">
+        <div class="dp-num">7</div>
+        <div class="dp-content">
+          <h4>Forgiveness — Galati Ka Mauka</h4>
+          <p>Delete ke pehle confirm karo. Undo button rakhna. Jaise pyaar mein second chances! Error-prone actions pe
+            double-check.</p>
+        </div>
+      </div>
+      <div class="design-principle fade-in">
+        <div class="dp-num">8</div>
+        <div class="dp-content">
+          <h4>Loading Performance — Wait Mat Karao!</h4>
+          <p>53% users site chhod dete hain agar 3 seconds se zyada load hoti hai. Lazy loading, image optimization, CDN
+            — sabka use karo!</p>
+        </div>
+      </div>
+      <div class="design-principle fade-in">
+        <div class="dp-num">9</div>
+        <div class="dp-content">
+          <h4>Mobile-First Design — Phone Ka Zamaana!</h4>
+          <p>60%+ traffic mobile se aata hai. Pehle mobile design karo, phir desktop pe expand karo. Touch targets min
+            44px rakhna!</p>
+        </div>
+      </div>
+      <div class="design-principle fade-in">
+        <div class="dp-num">10</div>
+        <div class="dp-content">
+          <h4>User Testing — Real Feedback!</h4>
+          <p>Aap jo design karo, users waise use nahi karte. 5 users se testing karo — 85% problems find hoti hain!</p>
+        </div>
+      </div>
+
+      <h3 class="section-h3">🔍 SEO — Google Ka Pyaar Pao!</h3>
+      <div class="story-card" data-icon="🚀">
+        <h3>Complete On-Page SEO Checklist</h3>
+        <div class="code-romance" data-filename="seo.html" style="margin-top:1rem">
+          <pre><span class="cmt">&lt;!-- 1. Title Tag (50-60 chars max) --&gt;</span>
+<span class="tag">&lt;title&gt;</span><span class="str">Love Story Guide | Complete Web Dev Course</span><span class="tag">&lt;/title&gt;</span>
+
+<span class="cmt">&lt;!-- 2. Meta Description (120-160 chars) --&gt;</span>
+<span class="tag">&lt;meta</span> <span class="attr">name=</span><span class="str">"description"</span>
+      <span class="attr">content=</span><span class="str">"Beautiful web dev guide - HTML, CSS, JS..."</span><span class="tag">&gt;</span>
+
+<span class="cmt">&lt;!-- 3. Canonical URL --&gt;</span>
+<span class="tag">&lt;link</span> <span class="attr">rel=</span><span class="str">"canonical"</span> <span class="attr">href=</span><span class="str">"https://lovestory.com/guide"</span><span class="tag">&gt;</span>
+
+<span class="cmt">&lt;!-- 4. Open Graph (Social Media) --&gt;</span>
+<span class="tag">&lt;meta</span> <span class="attr">property=</span><span class="str">"og:title"</span> <span class="attr">content=</span><span class="str">"Web Dev Love Story"</span><span class="tag">&gt;</span>
+<span class="tag">&lt;meta</span> <span class="attr">property=</span><span class="str">"og:image"</span> <span class="attr">content=</span><span class="str">"cover.jpg"</span><span class="tag">&gt;</span>
+<span class="tag">&lt;meta</span> <span class="attr">property=</span><span class="str">"og:type"</span>  <span class="attr">content=</span><span class="str">"article"</span><span class="tag">&gt;</span>
+
+<span class="cmt">&lt;!-- 5. Twitter Card --&gt;</span>
+<span class="tag">&lt;meta</span> <span class="attr">name=</span><span class="str">"twitter:card"</span> <span class="attr">content=</span><span class="str">"summary_large_image"</span><span class="tag">&gt;</span>
+
+<span class="cmt">&lt;!-- 6. Structured Data (JSON-LD) --&gt;</span>
+<span class="tag">&lt;script</span> <span class="attr">type=</span><span class="str">"application/ld+json"</span><span class="tag">&gt;</span>
+{
+  <span class="str">"@context"</span>: <span class="str">"https://schema.org"</span>,
+  <span class="str">"@type"</span>: <span class="str">"Article"</span>,
+  <span class="str">"headline"</span>: <span class="str">"Web Dev Love Story"</span>,
+  <span class="str">"author"</span>: { <span class="str">"@type"</span>: <span class="str">"Person"</span>, <span class="str">"name"</span>: <span class="str">"Raj"</span> }
+}
+<span class="tag">&lt;/script&gt;</span></pre>
+        </div>
+        <div class="tag-cloud" style="margin-top:1rem">
+          <span class="pill">Core Web Vitals ⚡</span>
+          <span class="pill">LCP &lt; 2.5s 📸</span>
+          <span class="pill">FID &lt; 100ms 👆</span>
+          <span class="pill">CLS &lt; 0.1 📐</span>
+          <span class="pill gold">Backlinks 🔗</span>
+          <span class="pill gold">HTTPS 🔒</span>
+          <span class="pill gold">Sitemap 🗺️</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-sep"></div>
+
+  <!-- ═══════════════════ CHAPTER 9: DEV TOOLS ═══════════════════ -->
+  <section id="ch9">
+    <div class="chapter fade-in">
+      <div class="chapter-number">09</div>
+      <div class="chapter-header">
+        <span class="chapter-label">Chapter 9 · Developer Ka Toolkit</span>
+        <h2 class="chapter-title">Dev Tools &<br><em>Modern Workflow</em></h2>
+        <p class="chapter-subtitle">Git, VS Code, Browser DevTools — ek professional developer ke haath ke hathiyaar!
+        </p>
+      </div>
+
+      <h3 class="section-h3">🔧 Git & Version Control — Pyaar Ka History!</h3>
+      <p>Git jaise time machine — har change ka record rakhta hai. Galati ki? Purane version par waapis jao! Team ke
+        saath kaam karo bina confusing email chains ke.</p>
+
+      <div class="code-romance" data-filename="git-commands.sh">
+        <pre><span class="cmt"># Setup — Ek baar karo</span>
+<span class="fn">git</span> <span class="kw">config</span> --global user.name  <span class="str">"Raj Kumar"</span>
+<span class="fn">git</span> <span class="kw">config</span> --global user.email <span class="str">"raj@love.com"</span>
+
+<span class="cmt"># Initialize & First Commit</span>
+<span class="fn">git</span> <span class="kw">init</span>                         <span class="cmt">← Nayi love story start</span>
+<span class="fn">git</span> <span class="kw">add</span> .                        <span class="cmt">← Sab changes stage karo</span>
+<span class="fn">git</span> <span class="kw">add</span> index.html               <span class="cmt">← Specific file</span>
+<span class="fn">git</span> <span class="kw">commit</span> -m <span class="str">"First love letter 💖"</span>  <span class="cmt">← Save karo</span>
+
+<span class="cmt"># Branches — Alag chapters!</span>
+<span class="fn">git</span> <span class="kw">branch</span> feature/dark-mode    <span class="cmt">← New branch</span>
+<span class="fn">git</span> <span class="kw">checkout</span> feature/dark-mode  <span class="cmt">← Switch karo</span>
+<span class="fn">git</span> <span class="kw">checkout</span> -b hotfix/typo     <span class="cmt">← Create + switch</span>
+<span class="fn">git</span> <span class="kw">merge</span> feature/dark-mode     <span class="cmt">← Main mein merge</span>
+
+<span class="cmt"># Remote (GitHub)</span>
+<span class="fn">git</span> <span class="kw">remote</span> <span class="kw">add</span> origin https://github.com/raj/love
+<span class="fn">git</span> <span class="kw">push</span> -u origin main         <span class="cmt">← GitHub pe bhejo</span>
+<span class="fn">git</span> <span class="kw">pull</span> origin main            <span class="cmt">← Latest lo</span>
+<span class="fn">git</span> <span class="kw">clone</span> https://github.com/... <span class="cmt">← Copy karo</span>
+
+<span class="cmt"># Useful commands</span>
+<span class="fn">git</span> <span class="kw">status</span>                      <span class="cmt">← Kya changes hue?</span>
+<span class="fn">git</span> <span class="kw">log</span> --oneline              <span class="cmt">← History dekho</span>
+<span class="fn">git</span> <span class="kw">diff</span>                        <span class="cmt">← Kya badla?</span>
+<span class="fn">git</span> <span class="kw">stash</span>                       <span class="cmt">← Temporarily save</span>
+<span class="fn">git</span> <span class="kw">revert</span> HEAD                 <span class="cmt">← Undo last commit</span></pre>
+      </div>
+
+      <h3 class="section-h3">🖥️ VS Code — Developer Ka Ghar</h3>
+      <div class="triple-grid">
+        <div class="triple-card">
+          <span class="tc-icon">🎨</span>
+          <h4>Themes & Icons</h4>
+          <p>One Dark Pro, Dracula, GitHub Dark — sundar theme se coding ka maza double hota hai!</p>
+        </div>
+        <div class="triple-card">
+          <span class="tc-icon">⚡</span>
+          <h4>Must-Have Extensions</h4>
+          <p>Prettier, ESLint, GitLens, Live Server, Path Intellisense, Auto Rename Tag, Bracket Colorizer!</p>
+        </div>
+        <div class="triple-card">
+          <span class="tc-icon">⌨️</span>
+          <h4>Shortcuts — Time Save</h4>
+          <p>Ctrl+P: Quick open. Ctrl+Shift+P: Commands. Alt+Click: Multi-cursor. Ctrl+/: Comment toggle.</p>
+        </div>
+      </div>
+
+      <h3 class="section-h3">🔍 Browser DevTools — X-Ray Vision!</h3>
+      <div class="code-romance" data-filename="devtools-tips.txt">
+        <pre><span class="cmt">F12 ya Right-click → Inspect — DevTools kholo!</span>
+
+<span class="tag">Elements Tab</span>
+  → HTML aur CSS live edit karo
+  → Box model diagram dekho
+  → Computed styles check karo
+
+<span class="tag">Console Tab</span>
+  → console.<span class="fn">log</span>(), <span class="fn">error</span>(), <span class="fn">warn</span>(), <span class="fn">table</span>()
+  → JavaScript directly run karo
+  → Errors yahan dikhengi!
+
+<span class="tag">Network Tab</span>
+  → Har HTTP request dekho
+  → Response time check karo
+  → Slow APIs dhundho
+
+<span class="tag">Performance Tab</span>
+  → Page load time analyze karo
+  → JavaScript bottlenecks dhundho
+  → Core Web Vitals measure karo
+
+<span class="tag">Application Tab</span>
+  → LocalStorage / SessionStorage dekho
+  → Cookies manage karo
+  → Service Workers check karo
+
+<span class="tag">Lighthouse</span>
+  → Performance score (aim: 90+)
+  → SEO score check
+  → Accessibility audit</pre>
+      </div>
+
+      <h3 class="section-h3">🚀 Build Tools & Modern Workflow</h3>
+      <div class="dual-grid">
+        <div class="dual-card">
+          <span class="card-icon">⚡</span>
+          <h4>Vite — Lightning Fast!</h4>
+          <p>Modern build tool. HMR (Hot Module Replacement) — file save karo aur turant browser update. Create React
+            App se 10x fast!</p>
+        </div>
+        <div class="dual-card accent">
+          <span class="card-icon">📦</span>
+          <h4>Webpack / Rollup</h4>
+          <p>Module bundler — sab JS files ko ek mein combine karo. Tree-shaking, code splitting, optimization sab karo!
+          </p>
+        </div>
+      </div>
+
+      <div class="code-romance" data-filename="vite-setup.sh">
+        <pre><span class="cmt"># Create new Vite project</span>
+<span class="fn">npm</span> create vite@latest my-love-story <span class="cmt">← Project create</span>
+<span class="fn">cd</span> my-love-story
+<span class="fn">npm</span> install                            <span class="cmt">← Dependencies</span>
+<span class="fn">npm</span> run dev                            <span class="cmt">← localhost:5173</span>
+
+<span class="cmt"># For React</span>
+<span class="fn">npm</span> create vite@latest -- --template react-ts
+
+<span class="cmt"># Environment Variables (.env file)</span>
+<span class="str">VITE_API_URL</span>=https://api.love.com
+<span class="str">VITE_SECRET_KEY</span>=shh-its-a-secret
+
+<span class="cmt"># Access in code</span>
+<span class="fn">import</span>.<span class="fn">meta</span>.env.<span class="str">VITE_API_URL</span></pre>
+      </div>
+
+      <h3 class="section-h3">🌐 Deployment — Duniya Ko Dikhao!</h3>
+      <div class="triple-grid">
+        <div class="triple-card">
+          <span class="tc-icon">▲</span>
+          <h4>Vercel</h4>
+          <p>GitHub se connect karo, automatic deploy! Next.js ke liye best. Free tier bohot generous hai. Custom domain
+            support!</p>
+        </div>
+        <div class="triple-card">
+          <span class="tc-icon">🌊</span>
+          <h4>Netlify</h4>
+          <p>Drag & drop deploy! Form handling built-in. Serverless functions. Static sites ke liye perfect. Free SSL!
+          </p>
+        </div>
+        <div class="triple-card">
+          <span class="tc-icon">🐙</span>
+          <h4>GitHub Pages</h4>
+          <p>Free hosting for static sites! Portfolio ke liye perfect. yourusername.github.io URL milta hai. Simple aur
+            reliable!</p>
+        </div>
+      </div>
+
+      <div class="love-quote">
+        <p>A developer without Git is like a writer without save button — brave, reckless, aur bahut scared!</p>
+        <cite>— Every Developer Who Lost Their Code</cite>
+      </div>
+
+      <h3 class="section-h3">🧪 Testing — Quality Ka Pyaar</h3>
+      <div class="code-romance" data-filename="testing.js">
+        <pre><span class="cmt">// Unit Testing with Jest</span>
+<span class="fn">describe</span>(<span class="str">"Love Calculator"</span>, () => {
+    <span class="fn">test</span>(<span class="str">"should add love correctly"</span>, () => {
+        <span class="fn">expect</span>(<span class="fn">addLove</span>(<span class="num">50</span>, <span class="num">50</span>)).<span class="fn">toBe</span>(<span class="num">100</span>);
+    });
+
+    <span class="fn">test</span>(<span class="str">"should not exceed 100%"</span>, () => {
+        <span class="fn">expect</span>(<span class="fn">addLove</span>(<span class="num">80</span>, <span class="num">80</span>)).<span class="fn">toBeLessThanOrEqual</span>(<span class="num">100</span>);
+    });
+});
+
+<span class="cmt">// Integration Test (React Testing Library)</span>
+<span class="fn">render</span>(<span class="tag">&lt;LoveButton /&gt;</span>);
+<span class="fn">fireEvent</span>.<span class="fn">click</span>(<span class="fn">screen</span>.<span class="fn">getByText</span>(<span class="str">"Add Love"</span>));
+<span class="fn">expect</span>(<span class="fn">screen</span>.<span class="fn">getByText</span>(<span class="str">"Love: 10%"</span>)).<span class="fn">toBeInTheDocument</span>();
+
+<span class="cmt">// E2E Testing with Playwright</span>
+<span class="fn">test</span>(<span class="str">"user can submit love story"</span>, <span class="kw">async</span> ({ page }) => {
+    <span class="kw">await</span> page.<span class="fn">goto</span>(<span class="str">"https://lovestory.com"</span>);
+    <span class="kw">await</span> page.<span class="fn">fill</span>(<span class="str">"#name"</span>, <span class="str">"Raj"</span>);
+    <span class="kw">await</span> page.<span class="fn">click</span>(<span class="str">"button[type=submit]"</span>);
+    <span class="kw">await</span> <span class="fn">expect</span>(page).<span class="fn">toHaveTitle</span>(<span class="str">"Thank You!"</span>);
+});</pre>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ EPILOGUE ═══ -->
+  <footer class="epilogue" id="epilogue">
+    <h2>Aur Ant Mein... 💖</h2>
+    <p style="font-style:italic; font-family:'Playfair Display',serif; font-size:1.2rem; color:rgba(255,255,255,0.85)">
+      "Web Development is like writing the most beautiful love story — one that runs on every device, speaks every
+      language, and lives forever on the internet."
+    </p>
+
+    <div
+      style="margin: 3rem auto; max-width:640px; text-align:left; background:rgba(255,255,255,0.06); padding:2rem; border-radius:4px; border-left:3px solid var(--rose);">
+      <p style="font-family:'Playfair Display',serif; font-size:1rem; line-height:2; color:rgba(255,255,255,0.92);">
+        <span style="color:var(--rose-light);">HTML</span> — Love letter ka structure 📝<br>
+        <span style="color:var(--rose-light);">CSS</span> — Love letter ka beautiful design 🎨<br>
+        <span style="color:var(--rose-light);">JavaScript</span> — Love letter mein jaan! 💓<br>
+        <span style="color:var(--gold-light);">ES6+ / Classes</span> — Modern, smart likhne ka tarika ✨<br>
+        <span style="color:var(--gold-light);">React / Vue / Next</span> — Component-based pyaar ⚛️<br>
+        <span style="color:var(--gold-light);">Frameworks</span> — Ready-made ghar 🏠<br>
+        <span style="color:var(--sage);">UI/UX</span> — Beautiful experience dena 💫<br>
+        <span style="color:var(--sage);">SEO</span> — Duniya tak pahuanchna 🌍<br>
+        <span style="color:var(--sage);">Git + Dev Tools</span> — Professional workflow 🔧<br>
+        <span style="color:var(--sage);">Testing + Deploy</span> — Production-ready pyaar 🚀
+      </p>
+    </div>
+
+    <p class="gold-text">Made with 💖 · HTML · CSS · JavaScript · Love</p>
+    <p style="font-size:0.8rem; margin-top:1rem; color:rgba(255,255,255,0.35);">Keep Coding · Keep Creating · Keep
+      Loving! 🚀</p>
+  </footer>
+
+  <script>
+    // ── Reading Progress ──
+    window.addEventListener('scroll', () => {
+      const scrollTop = document.documentElement.scrollTop;
+      const scrollHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+      document.getElementById('reading-progress').style.width = (scrollTop / scrollHeight * 100) + '%';
+    });
+
+    // ── Floating Hearts ──
+    const heartsContainer = document.getElementById('heartsContainer');
+    const heartChars = ['💖', '💕', '💗', '💓', '♥', '❤', '💝', '✨', '🌹', '💞'];
+    function spawnHeart() {
+      const heart = document.createElement('div');
+      heart.classList.add('heart-float');
+      heart.textContent = heartChars[Math.floor(Math.random() * heartChars.length)];
+      heart.style.left = Math.random() * 100 + 'vw';
+      heart.style.animationDuration = (8 + Math.random() * 12) + 's';
+      heart.style.animationDelay = (Math.random() * 3) + 's';
+      heart.style.fontSize = (10 + Math.random() * 14) + 'px';
+      heartsContainer.appendChild(heart);
+      setTimeout(() => heart.remove(), 25000);
+    }
+    setInterval(spawnHeart, 1800);
+    for (let i = 0; i < 6; i++) spawnHeart();
+
+    // ── Fade-in on Scroll ──
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('visible'); });
+    }, { threshold: 0.08 });
+    document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+    // ── Slider ──
+    function updateSlider(input) {
+      const val = input.value;
+      document.getElementById('sliderVal').textContent = val + '%';
+      input.style.background = `linear-gradient(to right, var(--rose) 0%, var(--rose) ${val}%, rgba(232,55,90,0.15) ${val}%)`;
+    }
+    const sl = document.getElementById('loveSlider');
+    if (sl) sl.style.background = `linear-gradient(to right, var(--rose) 0%, var(--rose) 85%, rgba(232,55,90,0.15) 85%)`;
+
+    // ── Form Demo ──
+    function submitDemo() {
+      const name = document.getElementById('demoName').value.trim() || 'Anonymous Coder';
+      const lang = document.getElementById('demoLang').value || 'Web Dev';
+      const love = document.getElementById('loveSlider').value;
+      const story = document.getElementById('demoStory').value.trim();
+      const output = document.getElementById('demoOutput');
+      output.style.display = 'block';
+      let msg = `💖 Thank you, <strong>${name}</strong>! You love <strong>${lang}</strong> ${love}% — that's <em>${love > 80 ? 'true love!' : love > 50 ? 'growing love!' : 'love in progress!'}</em>`;
+      if (story) msg += `<br><br><em>"${story.slice(0, 100)}${story.length > 100 ? '...' : ''}"</em>`;
+      output.innerHTML = msg;
+      setTimeout(() => { output.style.display = 'none'; }, 6000);
+    }
+
+    // ── Smooth scroll for nav ──
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+      a.addEventListener('click', e => {
+        e.preventDefault();
+        const target = document.querySelector(a.getAttribute('href'));
+        if (target) target.scrollIntoView({ behavior: 'smooth' });
+      });
+    });
+  </script>
+</body>
+
+</html>
